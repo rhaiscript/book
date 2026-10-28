@@ -13,8 +13,14 @@ A Rhai Grain [bytecodes] program becomes a special case when it creates or recei
 `Vm::eval_with_callbacks`
 -------------------------
 
+```admonish tip.side.wide "Tip: Lazy callbacks"
+
+Use `Vm::eval_with_lazy_callbacks` to make callback [functions] lazy-loaded.
+Useful if there are a large number of [functions].
+```
+
 This is the purpose of `Vm::eval_with_callbacks`: it registers a native _wrapper_ for each
-transpiled function for the duration of the run, so a script that creates a [closure] and then
+transpiled [function] for the duration of the run, so a script that creates a [closure] and then
 hands it to a host callback can still be resolved by Rhai.
 
 This is necessary when the script does something like:
