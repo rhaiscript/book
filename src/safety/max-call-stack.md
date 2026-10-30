@@ -3,7 +3,7 @@ Maximum Call Stack Depth
 
 {{#include ../links.md}}
 
-In Rhai, it is trivial for a function call to perform _infinite recursion_ (or a very deeply-nested
+In Rhai, it is trivial for a [function] call to perform _infinite recursion_ (or a very deeply-nested
 recursion) such that all stack space is exhausted.
 
 ```rust
@@ -13,6 +13,10 @@ fn recurse_forever() {
 }
 ```
 
+It is harder to achieve on native Rust functions, but still possible &ndash; e.g. the built-in `==`
+comparison operator calls the `==` function for every element of an [array], doing so recursively.
+
+
 ```admonish info.side "Main stack size"
 
 The main stack-size of a program is _not_ determined by Rust but is platform-dependent.
@@ -20,7 +24,7 @@ The main stack-size of a program is _not_ determined by Rust but is platform-dep
 See [this on-line Rust docs](https://doc.rust-lang.org/std/thread/#stack-size) for more details.
 ```
 
-Because of its intended embedded usage, Rhai, by default, limits function calls to a maximum depth
+Because of its intended embedded usage, Rhai, by default, limits [function] calls to a maximum depth
 of 64 levels (8 levels in debug build) in order to fit into most platforms' default stack sizes.
 
 This limit may be changed via the [`Engine::set_max_call_levels`][options] method.
@@ -41,7 +45,7 @@ engine.set_max_call_levels(0);      // allow no function calls at all (max depth
 ```admonish info.small "Additional considerations"
 
 When setting this limit, care must be also be taken to the evaluation depth of each _statement_
-within a function.
+within a [function].
 
 It is entirely possible for a malicious script to embed a recursive call deep inside a nested
 expression or statements block (see [maximum statement depth]).

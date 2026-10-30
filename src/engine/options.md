@@ -43,7 +43,7 @@ Safety Limits
 | Method                     |      Not available under       | Description                                                                                                                             |
 | -------------------------- | :----------------------------: | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `set_max_expr_depths`      |         [`unchecked`]          | sets the maximum nesting levels of an expression/statement (see [maximum statement depth])                                              |
-| `set_max_call_levels`      | [`unchecked`], [`no_function`] | sets the maximum number of function call levels (default 50) to avoid infinite recursion (see [maximum call stack depth])               |
+| `set_max_call_levels`      |         [`unchecked`]          | sets the maximum number of function call levels (default 50) to avoid infinite recursion (see [maximum call stack depth])               |
 | `set_max_operations`       |         [`unchecked`]          | sets the maximum number of _operations_ that a script is allowed to consume (see [maximum number of operations])                        |
 | `set_max_variables`        |         [`unchecked`]          | sets the maximum number of [variables] that a script is allowed to define within a single [`Scope`] (see [maximum number of variables]) |
 | `set_max_functions`        | [`unchecked`], [`no_function`] | sets the maximum number of [functions] that a script is allowed to define (see [maximum number of functions])                           |
