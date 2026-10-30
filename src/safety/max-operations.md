@@ -49,3 +49,12 @@ To help visualize, think of an _operation_ as roughly equals to one _instruction
 which includes _specialized_ instructions, such as _function call_, _load module_ etc., each taking up
 one CPU cycle to execute.
 ```
+
+```admonish warning "It is different for Rhai Grain"
+
+[Rhai Grain] counts operations differently.  The [bytecodes] are designed to run _fast_ and _lean_,
+without counting each individual instruction.  _Ticks_ are where operations are counted, and they
+only occur for _loops_ (e.g. `while`, `for` etc.) - both upon entry and when they jump backwards.
+
+Therefore, do not assume that the [Rhai Grain] operations count to be the same as evaluating the [`AST`].
+```
