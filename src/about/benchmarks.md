@@ -36,8 +36,8 @@ and [V8] ([Node.js]).
 In general, Rhai's standard AST-walking interpreter is roughly 2-3x slower than [Python 3], which is
 a [bytecodes][bytecodes-wiki] interpreter, for typical real-life workloads.
 
-The **[Rhai Grain]** [bytecodes][bytecodes-wiki] VM (work-in-progress and only available under the
-[`grain`] feature) is roughly 2x faster, making it roughly at par with [Python 3].
+The **[Rhai Grain]** [bytecodes][bytecodes-wiki] VM (available under the [`grain`] feature)
+is roughly 2x faster, making it roughly at par with [Python 3].
 
 
 ```admonish question "TL;DR &ndash; You may not need bytecodes &ndash; Rhai is usually fast enough"
