@@ -9,7 +9,7 @@ Do It Without `serde`
 ```admonish info.side.wide "Object map vs. JSON"
 
 A valid JSON object hash does not start with a hash character `#` while a Rhai [object map] does.
-That's the only difference!
+That's the only obvious difference!
 ```
 
 The syntax for an [object map] is extremely similar to the JSON representation of a object hash,
@@ -82,12 +82,13 @@ map.len() == 2;
 
 ```admonish question "TL;DR &ndash; How is it done?"
 
-Internally, `Engine::parse_json` _cheats_ by treating the JSON text as a Rhai script.
-
-That is why it even supports [comments] and arithmetic expressions in the JSON text,
-although it is not a good idea to rely on non-standard JSON formats.
+Internally, `Engine::parse_json` _cheats_ by treating the JSON text as a Rhai script!
 
 A [token remap filter] is used to convert `{` into `#{` and `null` to [`()`].
+It also strips out any token that is not valid in JSON so nothing weird passes through.
+
+That is why it even supports [comments] and unquoted property keys (but not expressions)
+in the JSON text, although it is not a good idea to rely on non-standard JSON formats.
 ```
 
 
