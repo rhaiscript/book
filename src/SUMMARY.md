@@ -90,13 +90,14 @@ Rust Integration
   - [Built-in Packages](rust/packages/builtin.md)
   - [Create Custom Packages](rust/packages/create.md)
   - [Create Packages as Crates](rust/packages/crate.md)
-  - [External Packages](lib/index.md)
+  - [External Packages and Modules](lib/index.md)
     - [Random Number Generation, Shuffling and Sampling](lib/rhai-rand.md)
     - [Arbitrary-Precision BigInt Arithmetic](lib/rhai-bigint.md)
     - [Scientific Computing](lib/rhai-sci.md)
     - [AI and Machine Learning](lib/rhai-ml.md)
     - [Filesystem Access](lib/rhai-fs.md)
     - [Working with Urls](lib/rhai-url.md)
+    - [Data Quality Functions](lib/rhai-data-quality.md)
 
 ----------------------
 

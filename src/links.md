@@ -257,4 +257,5 @@
 [`rhai-ml`]: {{rootUrl}}/lib/rhai-ml.md
 [`rhai-fs`]: {{rootUrl}}/lib/rhai-fs.md
 [`rhai-url`]: {{rootUrl}}/lib/rhai-url.md
+[`rhai-data-quality`]: {{rootUrl}}/lib/rhai-data-quality.md
 [`rhai-autodocs`]: {{rootUrl}}/lib/rhai-autodocs.md
