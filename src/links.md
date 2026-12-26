@@ -46,6 +46,7 @@
 [`ahash`]: https://crates.io/crates/ahash
 [`smartstring`]: https://crates.io/crates/smartstring
 [`SmartString`]: https://crates.io/crates/smartstring
+[Ungrammar]: https://github.com/rust-analyzer/ungrammar
 
 [`Engine`]: {{rootUrl}}/engine/hello-world.md
 [traits]: {{rootUrl}}/rust/traits.md

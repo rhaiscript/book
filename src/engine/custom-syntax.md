@@ -35,6 +35,9 @@ Try [custom operators] first.  A custom syntax should be considered a _last reso
 Custom syntax can be disabled via the [`no_custom_syntax`] feature.
 ```
 
+For a grammar-driven alternative to writing a custom parser by hand, see
+[Generate From EBNF Grammar](custom-syntax-gen/index.md).
+
 
 How to Do It
 ------------

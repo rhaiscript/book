@@ -68,6 +68,14 @@ The return value is `Result<Option<ImmutableString>, ParseError>` where:
 Return `Ok(Some("$raw$"))` to indicate that the next token should simply be the next character in
 the script text. No processing is performed. Whitespaces and [comments] are passed verbatim.
 
+When a requested `$raw$` character reaches end-of-input, the parser is called
+once more with an empty string appended to `symbols`. It can return `Ok(None)`
+to finish or an error to reject unterminated input. Returning `Ok(Some(_))` at
+end-of-input produces an unexpected end-of-input error.
+
+Existing parsers that relied on silent EOF termination must handle this empty
+symbol explicitly. An actual raw NUL character is `"\0"`, not an empty string.
+
 
 Example
 -------
@@ -88,8 +96,8 @@ engine.register_custom_syntax_without_look_ahead_raw(
 
         // At every iteration, the last symbol is the new one
         let r = match symbols.last().unwrap().as_str() {
-            // Terminate parsing when we see `;`
-            ";" => None,
+            // Terminate parsing on `;` or end-of-input
+            ";" | "" => None,
             // Variable substitution -- parse the following as a block
             "{" => Some(inner_str.clone()), // return '$inner$'
             // Block parsed, replace it with `?` as parameter

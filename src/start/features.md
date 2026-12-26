@@ -103,7 +103,7 @@ Features for Building Bin Tools
 
 The feature `bin-features` include all the features necessary for building the [bin tools](bin.md).
 
-By default, it includes: `decimal`, `metadata`, `serde`, `debugging` and `rustyline`.
+By default, it includes: `decimal`, `metadata`, `serde`, `debugging`, `rustyline` and `ungrammar`.
 
 
 Compatibility Features
