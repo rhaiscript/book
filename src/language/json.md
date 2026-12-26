@@ -87,8 +87,10 @@ Internally, `Engine::parse_json` _cheats_ by treating the JSON text as a Rhai sc
 A [token remap filter] is used to convert `{` into `#{` and `null` to [`()`].
 It also strips out any token that is not valid in JSON so nothing weird passes through.
 
-That is why it even supports [comments] and unquoted property keys (but not expressions)
-in the JSON text, although it is not a good idea to rely on non-standard JSON formats.
+That is why it even supports [comments] (but not expressions) in the JSON text.
+This is also why some edge-cases acceptable as valid JSON may be rejected.
+
+It is never a good idea to rely on non-standard JSON syntax.
 ```
 
 
