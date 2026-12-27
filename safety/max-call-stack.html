@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a925192e.js";
+            window.path_to_searchindex_js = "../searchindex-572829d8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-7b1a29b2.js"></script>
+        <script src="../toc-5b20dd1a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -195,12 +195,14 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="maximum-call-stack-depth"><a class="header" href="#maximum-call-stack-depth">Maximum Call Stack Depth</a></h1>
-<p>In Rhai, it is trivial for a function call to perform <em>infinite recursion</em> (or a very deeply-nested
+<p>In Rhai, it is trivial for a <a href="/book/language/functions.html">function</a> call to perform <em>infinite recursion</em> (or a very deeply-nested
 recursion) such that all stack space is exhausted.</p>
 <pre><code class="language-rust">// This is a function that, when called, recurses forever.
 fn recurse_forever() {
     recurse_forever();
 }</code></pre>
+<p>It is harder to achieve on native Rust functions, but still possible – e.g. the built-in <code>==</code>
+comparison operator calls the <code>==</code> function for every element of an <a href="/book/language/arrays.html">array</a>, doing so recursively.</p>
 <div id="admonition-main-stack-size" class="admonition admonish-info side" role="note" aria-labelledby="admonition-main-stack-size-title">
 <div class="admonition-title">
 <div id="admonition-main-stack-size-title">
@@ -217,7 +219,7 @@ fn recurse_forever() {
 
 </div>
 
-<p>Because of its intended embedded usage, Rhai, by default, limits function calls to a maximum depth
+<p>Because of its intended embedded usage, Rhai, by default, limits <a href="/book/language/functions.html">function</a> calls to a maximum depth
 of 64 levels (8 levels in debug build) in order to fit into most platforms’ default stack sizes.</p>
 <p>This limit may be changed via the <a href="/book/engine/options.html"><code>Engine::set_max_call_levels</code></a> method.</p>
 <p>A script exceeding the maximum call stack depth will terminate with an error result.</p>
@@ -238,7 +240,7 @@ engine.set_max_call_levels(0);      // allow no function calls at all (max depth
 
 <div>
 <p>When setting this limit, care must be also be taken to the evaluation depth of each <em>statement</em>
-within a function.</p>
+within a <a href="/book/language/functions.html">function</a>.</p>
 <p>It is entirely possible for a malicious script to embed a recursive call deep inside a nested
 expression or statements block (see <a href="/book/safety/max-stmt-depth.html">maximum statement depth</a>).</p>
 <pre><code class="language-rust">fn bad_function(n) {

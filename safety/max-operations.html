@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a925192e.js";
+            window.path_to_searchindex_js = "../searchindex-572829d8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-7b1a29b2.js"></script>
+        <script src="../toc-5b20dd1a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -232,6 +232,24 @@ though also counted as only one operation, may consume much more computing resou
 <p>To help visualize, think of an <em>operation</em> as roughly equals to one <em>instruction</em> of a hypothetical CPU
 which includes <em>specialized</em> instructions, such as <em>function call</em>, <em>load module</em> etc., each taking up
 one CPU cycle to execute.</p>
+</div>
+
+</div>
+
+<div id="admonition-it-is-different-for-rhai-grain" class="admonition admonish-warning" role="note" aria-labelledby="admonition-it-is-different-for-rhai-grain-title">
+<div class="admonition-title">
+<div id="admonition-it-is-different-for-rhai-grain-title">
+<p>It is different for Rhai Grain</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-it-is-different-for-rhai-grain"></a>
+</div>
+
+<div>
+<p><a href="/book/grain/index.html">Rhai Grain</a> counts operations differently.  The <a href="/book/grain/compiler-vm.html">bytecodes</a> are designed to run <em>fast</em> and <em>lean</em>,
+without counting each individual instruction.  <em>Ticks</em> are where operations are counted, and they
+only occur for <em>loops</em> (e.g. <code>while</code>, <code>for</code> etc.) - both upon entry and when they jump backwards.</p>
+<p>Therefore, do not assume that the <a href="/book/grain/index.html">Rhai Grain</a> operations count to be the same as evaluating the <a href="/book/engine/compile.html"><code>AST</code></a>.</p>
 </div>
 
 </div>

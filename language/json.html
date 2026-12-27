@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a925192e.js";
+            window.path_to_searchindex_js = "../searchindex-572829d8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-7b1a29b2.js"></script>
+        <script src="../toc-5b20dd1a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -207,7 +207,7 @@
 
 <div>
 <p>A valid JSON object hash does not start with a hash character <code>#</code> while a Rhai <a href="/book/language/object-maps.html">object map</a> does.
-That’s the only difference!</p>
+That’s the only obvious difference!</p>
 </div>
 
 </div>
@@ -297,10 +297,12 @@ map.len() == 2;</code></pre>
 </div>
 
 <div>
-<p>Internally, <code>Engine::parse_json</code> <em>cheats</em> by treating the JSON text as a Rhai script.</p>
-<p>That is why it even supports <a href="/book/language/comments.html">comments</a> and arithmetic expressions in the JSON text,
-although it is not a good idea to rely on non-standard JSON formats.</p>
-<p>A <a href="/book/engine/token-mapper.html">token remap filter</a> is used to convert <code>{</code> into <code>#{</code> and <code>null</code> to <a href="/book/language/values-and-types.html"><code>()</code></a>.</p>
+<p>Internally, <code>Engine::parse_json</code> <em>cheats</em> by treating the JSON text as a Rhai script!</p>
+<p>A <a href="/book/engine/token-mapper.html">token remap filter</a> is used to convert <code>{</code> into <code>#{</code> and <code>null</code> to <a href="/book/language/values-and-types.html"><code>()</code></a>.
+It also strips out any token that is not valid in JSON so nothing weird passes through.</p>
+<p>That is why it even supports <a href="/book/language/comments.html">comments</a> (but not expressions) in the JSON text.
+This is also why some edge-cases acceptable as valid JSON may be rejected.</p>
+<p>It is never a good idea to rely on non-standard JSON syntax.</p>
 </div>
 
 </div>

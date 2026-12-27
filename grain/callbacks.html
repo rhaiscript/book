@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a925192e.js";
+            window.path_to_searchindex_js = "../searchindex-572829d8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-7b1a29b2.js"></script>
+        <script src="../toc-5b20dd1a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -199,8 +199,24 @@
 <p>A Rhai Grain <a href="/book/grain/compiler-vm.html">bytecodes</a> program becomes a special case when it creates or receives a
 <a href="/book/language/fn-ptr.html">function pointer</a> that a native Rust function later calls.</p>
 <h2 id="vmeval_with_callbacks"><a class="header" href="#vmeval_with_callbacks"><code>Vm::eval_with_callbacks</code></a></h2>
+<div id="admonition-tip-lazy-callbacks" class="admonition admonish-tip side wide" role="note" aria-labelledby="admonition-tip-lazy-callbacks-title">
+<div class="admonition-title">
+<div id="admonition-tip-lazy-callbacks-title">
+<p>Tip: Lazy callbacks</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-tip-lazy-callbacks"></a>
+</div>
+
+<div>
+<p>Use <code>Vm::eval_with_lazy_callbacks</code> to make callback <a href="/book/language/functions.html">functions</a> lazy-loaded.
+Useful if there are a large number of <a href="/book/language/functions.html">functions</a>.</p>
+</div>
+
+</div>
+
 <p>This is the purpose of <code>Vm::eval_with_callbacks</code>: it registers a native <em>wrapper</em> for each
-transpiled function for the duration of the run, so a script that creates a <a href="/book/language/fn-closure.html">closure</a> and then
+transpiled <a href="/book/language/functions.html">function</a> for the duration of the run, so a script that creates a <a href="/book/language/fn-closure.html">closure</a> and then
 hands it to a host callback can still be resolved by Rhai.</p>
 <p>This is necessary when the script does something like:</p>
 <pre><code class="language-rhai">let values = [1, 2, 3];     // an array

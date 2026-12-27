@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a925192e.js";
+            window.path_to_searchindex_js = "../searchindex-572829d8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-7b1a29b2.js"></script>
+        <script src="../toc-5b20dd1a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -251,6 +251,12 @@ no <code>look_ahead</code> parameter.</p>
 </div>
 <p>Return <code>Ok(Some("$raw$"))</code> to indicate that the next token should simply be the next character in
 the script text. No processing is performed. Whitespaces and <a href="/book/language/comments.html">comments</a> are passed verbatim.</p>
+<p>When a requested <code>$raw$</code> character reaches end-of-input, the parser is called
+once more with an empty string appended to <code>symbols</code>. It can return <code>Ok(None)</code>
+to finish or an error to reject unterminated input. Returning <code>Ok(Some(_))</code> at
+end-of-input produces an unexpected end-of-input error.</p>
+<p>Existing parsers that relied on silent EOF termination must handle this empty
+symbol explicitly. An actual raw NUL character is <code>"\0"</code>, not an empty string.</p>
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
 <pre><code class="language-rust">// Common strings as clonable 'ImmutableString'
 let raw_str: ImmutableString = "$raw$".into();
@@ -267,8 +273,8 @@ engine.register_custom_syntax_without_look_ahead_raw(
 
         // At every iteration, the last symbol is the new one
         let r = match symbols.last().unwrap().as_str() {
-            // Terminate parsing when we see `;`
-            ";" =&gt; None,
+            // Terminate parsing on `;` or end-of-input
+            ";" | "" =&gt; None,
             // Variable substitution -- parse the following as a block
             "{" =&gt; Some(inner_str.clone()), // return '$inner$'
             // Block parsed, replace it with `?` as parameter
@@ -341,7 +347,7 @@ let records = SELECT
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="../engine/debugging/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../engine/custom-syntax-gen/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -355,7 +361,7 @@ let records = SELECT
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="../engine/debugging/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../engine/custom-syntax-gen/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>

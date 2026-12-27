@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a925192e.js";
+            window.path_to_searchindex_js = "../searchindex-572829d8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-7b1a29b2.js"></script>
+        <script src="../toc-5b20dd1a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -316,7 +316,7 @@ Do not use them for non-<a href="/book/start/builds/wasm.html">WASM</a> targets.
 </div>
 <h2 id="features-for-building-bin-tools"><a class="header" href="#features-for-building-bin-tools">Features for Building Bin Tools</a></h2>
 <p>The feature <code>bin-features</code> include all the features necessary for building the <a href="bin.html">bin tools</a>.</p>
-<p>By default, it includes: <code>decimal</code>, <code>metadata</code>, <code>serde</code>, <code>debugging</code> and <code>rustyline</code>.</p>
+<p>By default, it includes: <code>decimal</code>, <code>metadata</code>, <code>serde</code>, <code>debugging</code>, <code>rustyline</code> and <code>ungrammar</code>.</p>
 <h2 id="compatibility-features"><a class="header" href="#compatibility-features">Compatibility Features</a></h2>
 <div class="table-wrapper">
 <table>
@@ -331,7 +331,7 @@ Do not use them for non-<a href="/book/start/builds/wasm.html">WASM</a> targets.
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
 <p>The <code>Cargo.toml</code> configuration below:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = { version = "1.27.0", features = [ "sync", "unchecked", "only_i32", "no_float", "no_module", "no_function" ] }
+rhai = { version = "1.28.0", features = [ "sync", "unchecked", "only_i32", "no_float", "no_module", "no_function" ] }
 </code></pre>
 <p>turns on these six features:</p>
 <div class="table-wrapper">

@@ -50,10 +50,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a925192e.js";
+            window.path_to_searchindex_js = "searchindex-572829d8.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-7b1a29b2.js"></script>
+        <script src="toc-5b20dd1a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -197,7 +197,7 @@
 <p>Rhai is an embedded scripting language and evaluation engine for Rust that gives a safe and easy way
 to add scripting to any application.</p>
 <h2 id="version"><a class="header" href="#version">Version</a></h2>
-<p>This Book is for version <strong>1.27.0</strong> of Rhai.</p>
+<p>This Book is for version <strong>1.28.0</strong> of Rhai.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="introduction-to-rhai"><a class="header" href="#introduction-to-rhai">Introduction to Rhai</a></h1>
 <h2 id="trivia"><a class="header" href="#trivia">Trivia</a></h2>
@@ -630,8 +630,8 @@ and <a href="https://v8.dev">V8</a> (<a href="https://nodejs.org">Node.js</a>).<
 </div>
 <p>In general, Rhai’s standard AST-walking interpreter is roughly 2-3x slower than <a href="https://www.python.org">Python 3</a>, which is
 a <a href="https://en.wikipedia.org/wiki/Bytecode">bytecodes</a> interpreter, for typical real-life workloads.</p>
-<p>The <strong><a href="/book/grain/index.html">Rhai Grain</a></strong> <a href="https://en.wikipedia.org/wiki/Bytecode">bytecodes</a> VM (work-in-progress and only available under the
-<a href="/book/start/features.html"><code>grain</code></a> feature) is roughly 2x faster, making it roughly at par with <a href="https://www.python.org">Python 3</a>.</p>
+<p>The <strong><a href="/book/grain/index.html">Rhai Grain</a></strong> <a href="https://en.wikipedia.org/wiki/Bytecode">bytecodes</a> VM (available under the <a href="/book/start/features.html"><code>grain</code></a> feature)
+is roughly 2x faster, making it roughly at par with <a href="https://www.python.org">Python 3</a>.</p>
 <div id="admonition-tldr--you-may-not-need-bytecodes--rhai-is-usually-fast-enough" class="admonition admonish-question" role="note" aria-labelledby="admonition-tldr--you-may-not-need-bytecodes--rhai-is-usually-fast-enough-title">
 <div class="admonition-title">
 <div id="admonition-tldr--you-may-not-need-bytecodes--rhai-is-usually-fast-enough-title">
@@ -1039,7 +1039,7 @@ having to install anything.</p>
 <p>The easiest way is to install the Rhai crate from <a href="https://crates.io/crates/rhai/"><code>crates.io</code></a>,
 starting by looking up the latest version and adding this line under <code>dependencies</code> in the project’s <code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = "1.27.0"    # assuming 1.27.0 is the latest version
+rhai = "1.28.0"    # assuming 1.28.0 is the latest version
 </code></pre>
 </div>
 
@@ -1206,7 +1206,7 @@ Do not use them for non-<a href="/book/start/builds/wasm.html">WASM</a> targets.
 </div>
 <h2 id="features-for-building-bin-tools"><a class="header" href="#features-for-building-bin-tools">Features for Building Bin Tools</a></h2>
 <p>The feature <code>bin-features</code> include all the features necessary for building the <a href="#packaged-utilities">bin tools</a>.</p>
-<p>By default, it includes: <code>decimal</code>, <code>metadata</code>, <code>serde</code>, <code>debugging</code> and <code>rustyline</code>.</p>
+<p>By default, it includes: <code>decimal</code>, <code>metadata</code>, <code>serde</code>, <code>debugging</code>, <code>rustyline</code> and <code>ungrammar</code>.</p>
 <h2 id="compatibility-features"><a class="header" href="#compatibility-features">Compatibility Features</a></h2>
 <div class="table-wrapper">
 <table>
@@ -1221,7 +1221,7 @@ Do not use them for non-<a href="/book/start/builds/wasm.html">WASM</a> targets.
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
 <p>The <code>Cargo.toml</code> configuration below:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = { version = "1.27.0", features = [ "sync", "unchecked", "only_i32", "no_float", "no_module", "no_function" ] }
+rhai = { version = "1.28.0", features = [ "sync", "unchecked", "only_i32", "no_float", "no_module", "no_function" ] }
 </code></pre>
 <p>turns on these six features:</p>
 <div class="table-wrapper">
@@ -1979,7 +1979,7 @@ number of entries exceed the <em>inline</em> capacity.</p>
 
 <div>
 <p>For details on the <code>Scope</code> API, refer to the
-<a href="https://docs.rs/rhai/1.27.0/rhai/struct.Scope.html">documentation</a> online.</p>
+<a href="https://docs.rs/rhai/1.28.0/rhai/struct.Scope.html">documentation</a> online.</p>
 </div>
 
 </div>
@@ -2293,7 +2293,7 @@ features contained inside the <a href="/book/engine/compile.html"><code>AST</cod
 </thead>
 <tbody>
 <tr><td><code>set_max_expr_depths</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>unchecked</code></a></td><td>sets the maximum nesting levels of an expression/statement (see <a href="/book/safety/max-stmt-depth.html">maximum statement depth</a>)</td></tr>
-<tr><td><code>set_max_call_levels</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>unchecked</code></a>, <a href="/book/start/features.html"><code>no_function</code></a></td><td>sets the maximum number of function call levels (default 50) to avoid infinite recursion (see <a href="/book/safety/max-call-stack.html">maximum call stack depth</a>)</td></tr>
+<tr><td><code>set_max_call_levels</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>unchecked</code></a></td><td>sets the maximum number of function call levels (default 50) to avoid infinite recursion (see <a href="/book/safety/max-call-stack.html">maximum call stack depth</a>)</td></tr>
 <tr><td><code>set_max_operations</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>unchecked</code></a></td><td>sets the maximum number of <em>operations</em> that a script is allowed to consume (see <a href="/book/safety/max-operations.html">maximum number of operations</a>)</td></tr>
 <tr><td><code>set_max_variables</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>unchecked</code></a></td><td>sets the maximum number of <a href="/book/language/variables.html">variables</a> that a script is allowed to define within a single <a href="/book/engine/scope.html"><code>Scope</code></a> (see <a href="/book/safety/max-variables.html">maximum number of variables</a>)</td></tr>
 <tr><td><code>set_max_functions</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>unchecked</code></a>, <a href="/book/start/features.html"><code>no_function</code></a></td><td>sets the maximum number of <a href="/book/language/functions.html">functions</a> that a script is allowed to define (see <a href="/book/safety/max-functions.html">maximum number of functions</a>)</td></tr>
@@ -2671,7 +2671,7 @@ limited storage.</p>
 evaluates a simple expression using a <a href="/book/engine/raw.html">raw <code>Engine</code></a>.</p>
 <h2 id="cargotoml"><a class="header" href="#cargotoml"><code>Cargo.toml</code></a></h2>
 <pre><code class="language-toml">[dependencies]
-rhai = { version = "1.27.0", default-features = false, features = ["no_std"] }
+rhai = { version = "1.28.0", default-features = false, features = ["no_std"] }
 wee_alloc = { version = "0.4.5", default-features = false }
 
 [profile.dev]
@@ -2880,7 +2880,7 @@ See also: <a href="https://docs.rs/getrandom/latest/getrandom/#webassembly-suppo
 <p>Non-JavaScript/non-browser environments may not have random numbers available, so it is necessary to
 opt out of <code>default-features</code> in order to enable <a href="/book/patterns/static-hash.html">static hashing</a> which uses fixed (non-random) keys.</p>
 <pre><code class="language-toml">[dependencies]
-rhai = { version = "1.27.0", default-features = false, features = [ "std" ] }
+rhai = { version = "1.28.0", default-features = false, features = [ "std" ] }
 </code></pre>
 </div>
 
@@ -3716,7 +3716,7 @@ and exposes the following.</p>
 <tr><td><code>iter_imports()</code></td><td style="text-align: center">not <a href="/book/start/features.html"><code>no_module</code></a></td><td style="text-align: center"><code>impl Iterator&lt;Item = (&amp;str,</code><a href="/book/rust/modules/index.html"><code>&amp;Module</code></a><code>)&gt;</code></td><td>iterator of the current stack of <a href="/book/rust/modules/index.html">modules</a> imported via <code>import</code> statements, in reverse order (i.e. later imported <a href="/book/rust/modules/index.html">modules</a> come first)</td></tr>
 <tr><td><code>iter_namespaces()</code></td><td style="text-align: center">not <a href="/book/start/features.html"><code>no_function</code></a></td><td style="text-align: center"><code>impl Iterator&lt;Item =</code><a href="/book/rust/modules/index.html"><code>&amp;Module</code></a><code>&gt;</code></td><td>iterator of the <a href="/book/language/fn-namespaces.html">namespaces</a> (as <a href="/book/rust/modules/index.html">modules</a>) containing all script-defined <a href="/book/language/functions.html">functions</a></td></tr>
 <tr><td><code>namespaces()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a>,<br />not <a href="/book/start/features.html"><code>no_function</code></a></td><td style="text-align: center"><a href="/book/rust/modules/index.html"><code>&amp;[&amp;Module]</code></a></td><td>reference to the <a href="/book/language/fn-namespaces.html">namespaces</a> (as <a href="/book/rust/modules/index.html">modules</a>) containing all script-defined <a href="/book/language/functions.html">functions</a></td></tr>
-<tr><td><code>global_runtime_state()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.27.0/rhai/struct.GlobalRuntimeState.html"><code>&amp;GlobalRuntimeState</code></a></td><td>reference to the current <a href="https://docs.rs/rhai/1.27.0/rhai/struct.GlobalRuntimeState.html">global runtime state</a></td></tr>
+<tr><td><code>global_runtime_state()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.28.0/rhai/struct.GlobalRuntimeState.html"><code>&amp;GlobalRuntimeState</code></a></td><td>reference to the current <a href="https://docs.rs/rhai/1.28.0/rhai/struct.GlobalRuntimeState.html">global runtime state</a></td></tr>
 <tr><td><code>debugger()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a>, <a href="/book/start/features.html"><code>debugging</code></a></td><td style="text-align: center"><a href="/book/engine/debugging/debugger.html"><code>Option&lt;&amp;debugger::Debugger&gt;</code></a></td><td>reference to the <a href="/book/engine/debugging/debugger.html">debugging interface</a>, if any</td></tr>
 <tr><td><code>call_fn(...)</code></td><td style="text-align: center"></td><td style="text-align: center"><code>Result&lt;T, Box&lt;EvalAltResult&gt;&gt;</code></td><td>call a function with the supplied arguments, casting the result into the required type</td></tr>
 <tr><td><code>call_native_fn(...)</code></td><td style="text-align: center"></td><td style="text-align: center"><code>Result&lt;T, Box&lt;EvalAltResult&gt;&gt;</code></td><td>call a registered native Rust function with the supplied arguments, casting the result into the required type</td></tr>
@@ -6037,7 +6037,7 @@ change from time to time.</p>
 
 <div>
 <p>For the complete <a href="/book/rust/modules/index.html"><code>Module</code></a> public API, refer to the
-<a href="https://docs.rs/rhai/1.27.0/rhai/struct.Module.html">documentation</a> online.</p>
+<a href="https://docs.rs/rhai/1.28.0/rhai/struct.Module.html">documentation</a> online.</p>
 </div>
 
 </div>
@@ -8077,7 +8077,7 @@ as an independent crate.</p>
 name = "my-package"     # 'my-package' crate
 
 [dependencies]
-rhai = "1.27.0"    # assuming 1.27.0 is the latest version
+rhai = "1.28.0"    # assuming 1.28.0 is the latest version
 </code></pre>
 <p><code>lib.rs</code>:</p>
 <pre><code class="language-rust">use rhai::def_package;
@@ -8127,6 +8127,7 @@ def_package! {
 <tr><td style="text-align: center"><a href="/book/lib/rhai-ml.html"><code>rhai-ml</code></a></td><td>functions for AI and machine learning</td></tr>
 <tr><td style="text-align: center"><a href="/book/lib/rhai-fs.html"><code>rhai-fs</code></a></td><td>read/write files in an external filesystem</td></tr>
 <tr><td style="text-align: center"><a href="/book/lib/rhai-url.html"><code>rhai-url</code></a></td><td>working with Urls via the <a href="https://crates.io/crates/url"><code>url</code></a> crate</td></tr>
+<tr><td style="text-align: center"><a href="/book/lib/rhai-data-quality.html"><code>rhai-data-quality</code></a></td><td>reusable <a href="/book/language/functions.html">functions</a> for cleaning business data</td></tr>
 </tbody>
 </table>
 </div>
@@ -8160,7 +8161,7 @@ def_package! {
 <h2 id="dependency"><a class="header" href="#dependency">Dependency</a></h2>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = "1.27.0"
+rhai = "1.28.0"
 rhai-rand = "0.1"       # use rhai-rand crate
 </code></pre>
 <h2 id="load-package-into-engine"><a class="header" href="#load-package-into-engine">Load Package into <a href="/book/engine/hello-world.html"><code>Engine</code></a></a></h2>
@@ -8201,7 +8202,7 @@ random.register_into_engine(&amp;mut engine);</code></pre>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
 # Rhai is set for 'no_float', meaning no floating-point support
-rhai = { version="1.27.0", features = ["no_float"] }
+rhai = { version="1.28.0", features = ["no_float"] }
 
 # Use 'default-features = false' to clear defaults, then only add 'array'
 rhai-rand = { version="0.1", default-features = false, features = ["array"] }
@@ -8237,7 +8238,7 @@ arithmetic via the <a href="https://crates.io/crates/num-bigint"><code>num-bigin
 <h2 id="dependency-1"><a class="header" href="#dependency-1">Dependency</a></h2>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = "1.27.0"
+rhai = "1.28.0"
 rhai-bigint = "0.1"             # use rhai-bigint crate
 </code></pre>
 <h2 id="load-package-into-engine-1"><a class="header" href="#load-package-into-engine-1">Load Package into <a href="/book/engine/hello-world.html"><code>Engine</code></a></a></h2>
@@ -8290,7 +8291,7 @@ scientific computing, inspired by languages like MATLAB, Octave, and R.</p>
 <h2 id="dependency-2"><a class="header" href="#dependency-2">Dependency</a></h2>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = "1.27.0"
+rhai = "1.28.0"
 rhai-sci = "0.1"       # use rhai-sci crate
 </code></pre>
 <h2 id="features-2"><a class="header" href="#features-2">Features</a></h2>
@@ -8346,7 +8347,7 @@ artificial intelligence and machine learning.</p>
 <h2 id="dependency-3"><a class="header" href="#dependency-3">Dependency</a></h2>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = "1.27.0"
+rhai = "1.28.0"
 rhai-ml = "0.1"       # use rhai-ml crate
 </code></pre>
 <h2 id="features-3"><a class="header" href="#features-3">Features</a></h2>
@@ -8399,7 +8400,7 @@ external filesystem.</p>
 <h2 id="dependency-4"><a class="header" href="#dependency-4">Dependency</a></h2>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = "1.27.0"
+rhai = "1.28.0"
 rhai-fs = "0.1"       # use rhai-fs crate
 </code></pre>
 <h2 id="load-package-into-engine-4"><a class="header" href="#load-package-into-engine-4">Load Package into <a href="/book/engine/hello-world.html"><code>Engine</code></a></a></h2>
@@ -8473,7 +8474,7 @@ blob_buf.write_to_file(file);
 <h2 id="dependency-5"><a class="header" href="#dependency-5">Dependency</a></h2>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = "1.27.0"
+rhai = "1.28.0"
 rhai-url = "0.0.1"       # use rhai-url crate
 </code></pre>
 <h2 id="load-package-into-engine-5"><a class="header" href="#load-package-into-engine-5">Load Package into <a href="/book/engine/hello-world.html"><code>Engine</code></a></a></h2>
@@ -8508,6 +8509,31 @@ url.query_remove("q");
 url.query_append("q", "name");
 
 print(url);                 // prints 'http://example.com/?q=name'</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="data-quality-functions"><a class="header" href="#data-quality-functions">Data Quality Functions</a></h1>
+<p><code>rhai-data-quality</code> provides reusable Rhai <a href="/book/language/functions.html">functions</a> for cleaning business data: contact and
+company records, dates, numbers and money, and text.</p>
+<p>Every function is pure and uses only core Rhai, with no extra Rust functions outside of the standard
+library, file access or regular expressions, so the modules run in any Rhai engine, including
+sandboxed ones such as <a href="https://www.neblex.com/integration-fabric">Neblex Integration Fabric</a> Code steps.</p>
+<p>Use them from Rust as a crate, or load the <code>.rhai</code> files directly.</p>
+<blockquote>
+<p>On <code>GitHub</code>: <a href="https://github.com/rhaiscript/rhai-data-quality"><code>rhaiscript/rhai-data-quality</code></a></p>
+</blockquote>
+<h2 id="modules-1"><a class="header" href="#modules-1">Modules</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Module</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/rhaiscript/rhai-data-quality/blob/main/data-quality/data-quality.rhai">data-quality</a></td><td>Cleans and checks contact and company records: emails (including disposable addresses), phone numbers, names, company names, domains, URLs, US ZIP codes and states, Canadian and UK postcodes, country codes, Luhn check digits, match keys for people and websites, and missing fields</td></tr>
+<tr><td><a href="https://github.com/rhaiscript/rhai-data-quality/blob/main/dates/dates.rhai">dates</a></td><td>Reads dates written in common formats into <code>YYYY-MM-DD</code>, converts Excel serial dates and Unix timestamps, counts and adds days and working days, and gives the weekday, ISO week, end of month, quarter, fiscal year and quarter, months and ages</td></tr>
+<tr><td><a href="https://github.com/rhaiscript/rhai-data-quality/blob/main/numbers/numbers.rhai">numbers</a></td><td>Reads numbers and amounts written in US or European formats, percentages and currency codes; banker’s rounding, display formatting, percent change, safe division, durations, currency rounding, amounts in words and clamping</td></tr>
+<tr><td><a href="https://github.com/rhaiscript/rhai-data-quality/blob/main/text/text.rhai">text</a></td><td>Everyday text clean-up: remove accents, slugs, truncate at a word, initials, mask the middle of a value, left-pad codes, strip HTML snippets, count words, title, snake, camel and kebab case, hashtags and mentions, and typographic quotes and dashes to plain text</td></tr>
+</tbody>
+</table>
+</div>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="comments"><a class="header" href="#comments">Comments</a></h1>
 <p>Comments are C-style, including <code>/*</code> … <code>*/</code> pairs for block comments and <code>//</code> for comments to the
@@ -12057,7 +12083,7 @@ registered into an <a href="/book/engine/hello-world.html"><code>Engine</code></
 <p>Using this callback, for instance, it is simple to instruct Rhai to extend the <a href="/book/language/arrays.html">array</a> to
 accommodate this new element, or to return a default value instead of raising an error.</p>
 <h2 id="function-signature"><a class="header" href="#function-signature">Function Signature</a></h2>
-<p>The function signature passed to <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_invalid_array_index"><code>Engine::on_invalid_array_index</code></a> takes the following form.</p>
+<p>The function signature passed to <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_invalid_array_index"><code>Engine::on_invalid_array_index</code></a> takes the following form.</p>
 <blockquote>
 <pre><code class="language-rust">Fn(array: &amp;mut Array, index: i64, context: EvalContext) -&gt; Result&lt;Target, Box&lt;EvalAltResult&gt;&gt;</code></pre>
 </blockquote>
@@ -12457,7 +12483,7 @@ map.values()            // 'values' method - returns array of all property value
 
 <div>
 <p>A valid JSON object hash does not start with a hash character <code>#</code> while a Rhai <a href="/book/language/object-maps.html">object map</a> does.
-That’s the only difference!</p>
+That’s the only obvious difference!</p>
 </div>
 
 </div>
@@ -12547,10 +12573,12 @@ map.len() == 2;</code></pre>
 </div>
 
 <div>
-<p>Internally, <code>Engine::parse_json</code> <em>cheats</em> by treating the JSON text as a Rhai script.</p>
-<p>That is why it even supports <a href="/book/language/comments.html">comments</a> and arithmetic expressions in the JSON text,
-although it is not a good idea to rely on non-standard JSON formats.</p>
-<p>A <a href="/book/engine/token-mapper.html">token remap filter</a> is used to convert <code>{</code> into <code>#{</code> and <code>null</code> to <a href="/book/language/values-and-types.html"><code>()</code></a>.</p>
+<p>Internally, <code>Engine::parse_json</code> <em>cheats</em> by treating the JSON text as a Rhai script!</p>
+<p>A <a href="/book/engine/token-mapper.html">token remap filter</a> is used to convert <code>{</code> into <code>#{</code> and <code>null</code> to <a href="/book/language/values-and-types.html"><code>()</code></a>.
+It also strips out any token that is not valid in JSON so nothing weird passes through.</p>
+<p>That is why it even supports <a href="/book/language/comments.html">comments</a> (but not expressions) in the JSON text.
+This is also why some edge-cases acceptable as valid JSON may be rejected.</p>
+<p>It is never a good idea to rely on non-standard JSON syntax.</p>
 </div>
 
 </div>
@@ -12645,7 +12673,7 @@ registered into an <a href="/book/engine/hello-world.html"><code>Engine</code></
 <p>Using this callback, for instance, it is simple to instruct Rhai to create a new property in the
 <a href="/book/language/object-maps.html">object map</a> on the fly, possibly with a default value, when a non-existent property is accessed.</p>
 <h2 id="function-signature-1"><a class="header" href="#function-signature-1">Function Signature</a></h2>
-<p>The function signature passed to <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_map_missing_property"><code>Engine::on_map_missing_property</code></a> takes the following form.</p>
+<p>The function signature passed to <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_map_missing_property"><code>Engine::on_map_missing_property</code></a> takes the following form.</p>
 <blockquote>
 <pre><code class="language-rust">Fn(map: &amp;mut Map, prop: &amp;str, context: EvalContext) -&gt; Result&lt;Target, Box&lt;EvalAltResult&gt;&gt;</code></pre>
 </blockquote>
@@ -13266,7 +13294,7 @@ sometimes more fine-grained control is needed.</p>
 a particular variable name needs to be protected and not others.  Or only under very special
 circumstances.</p>
 <p>Under this scenario, it is possible to provide a <em>filter</em> closure to the <a href="/book/engine/hello-world.html"><code>Engine</code></a> via
-<a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_def_var"><code>Engine::on_def_var</code></a> that traps variable definitions (i.e. <a href="/book/language/variables.html"><code>let</code></a> or
+<a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_def_var"><code>Engine::on_def_var</code></a> that traps variable definitions (i.e. <a href="/book/language/variables.html"><code>let</code></a> or
 <a href="/book/language/constants.html"><code>const</code></a> statements) in a Rhai script.</p>
 <p>The filter is called when a <a href="/book/language/variables.html">variable</a> or <a href="/book/language/constants.html">constant</a> is defined both during runtime and compilation.</p>
 <pre><code class="language-rust">let mut engine = Engine::new();
@@ -13285,7 +13313,7 @@ engine.on_def_var(|is_runtime, info, context| {
     }
 });</code></pre>
 <h2 id="function-signature-2"><a class="header" href="#function-signature-2">Function Signature</a></h2>
-<p>The function signature passed to <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_def_var"><code>Engine::on_def_var</code></a> takes the following form.</p>
+<p>The function signature passed to <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_def_var"><code>Engine::on_def_var</code></a> takes the following form.</p>
 <blockquote>
 <pre><code class="language-rust">Fn(is_runtime: bool, info: VarDefInfo, context: EvalContext) -&gt; Result&lt;bool, Box&lt;EvalAltResult&gt;&gt;</code></pre>
 </blockquote>
@@ -13355,7 +13383,7 @@ outwards until it reaches the top (global) level, then it searches the <a href="
 the <code>Engine::eval</code> call.</p>
 <p>There is a built-in facility for advanced users to <em>hook</em> into the <a href="/book/language/variables.html">variable</a> resolution service and
 to override its default behavior.</p>
-<p>To do so, provide a closure to the <a href="/book/engine/hello-world.html"><code>Engine</code></a> via <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_var"><code>Engine::on_var</code></a>.</p>
+<p>To do so, provide a closure to the <a href="/book/engine/hello-world.html"><code>Engine</code></a> via <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_var"><code>Engine::on_var</code></a>.</p>
 <pre><code class="language-rust">let mut engine = Engine::new();
 
 // Register a variable resolver.
@@ -13438,7 +13466,7 @@ using a variable resolver.</p>
 </div>
 
 <h2 id="function-signature-3"><a class="header" href="#function-signature-3">Function Signature</a></h2>
-<p>The function signature passed to <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_var"><code>Engine::on_var</code></a> takes the following form.</p>
+<p>The function signature passed to <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_var"><code>Engine::on_var</code></a> takes the following form.</p>
 <blockquote>
 <pre><code class="language-rust">Fn(name: &amp;str, index: usize, context: EvalContext) -&gt; Result&lt;Option&lt;Dynamic&gt;, Box&lt;EvalAltResult&gt;&gt;</code></pre>
 </blockquote>
@@ -16938,7 +16966,7 @@ registered into an <a href="/book/engine/hello-world.html"><code>Engine</code></
 fallback <a href="/book/language/functions.html">function</a> on the fly, or even modify the error returned, when a non-existent <a href="/book/language/functions.html">function</a> or
 <a href="/book/rust/methods.html">method</a> is called.</p>
 <h2 id="function-signature-4"><a class="header" href="#function-signature-4">Function Signature</a></h2>
-<p>The function signature passed to <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_missing_function"><code>Engine::on_missing_function</code></a> takes the following form.</p>
+<p>The function signature passed to <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_missing_function"><code>Engine::on_missing_function</code></a> takes the following form.</p>
 <blockquote>
 <pre><code class="language-rust">Fn(name: &amp;str, args: &amp;mut [&amp;mut Dynamic], is_method_call: bool, context: EvalContext)  
       -&gt; Result&lt;Option&lt;Dynamic&gt;, Box&lt;EvalAltResult&gt;&gt;</code></pre>
@@ -16982,7 +17010,7 @@ debug("world!");        // prints "world!" to stdout using debug formatting
 </code></pre>
 <h2 id="override-print-and-debug-with-callback-functions"><a class="header" href="#override-print-and-debug-with-callback-functions">Override <code>print</code> and <code>debug</code> with Callback Functions</a></h2>
 <p>When embedding Rhai into an application, it is usually necessary to trap <code>print</code> and <code>debug</code> output
-(for logging into a tracking log, for example) with the <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_print"><code>Engine::on_print</code></a> and <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_debug"><code>Engine::on_debug</code></a> methods.</p>
+(for logging into a tracking log, for example) with the <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_print"><code>Engine::on_print</code></a> and <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_debug"><code>Engine::on_debug</code></a> methods.</p>
 <pre><code class="language-rust">// Any function or closure that takes an '&amp;str' argument can be used to override 'print'.
 engine.on_print(|x| println!("hello: {x}"));
 
@@ -17053,7 +17081,7 @@ the module will be the module’s <em>path</em>.</p>
 </div>
 
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="modules-1"><a class="header" href="#modules-1">Modules</a></h1>
+<h1 id="modules-2"><a class="header" href="#modules-2">Modules</a></h1>
 <p>Rhai allows organizing code (functions, both Rust-based or script-based, and variables) into <em>modules</em>.
 Modules can be disabled via the <a href="/book/start/features.html"><code>no_module</code></a> feature.</p>
 <p>A module has the type <code>Module</code> and holds a collection of functions, variables, <a href="/book/language/iterator.html">type iterators</a> and sub-modules.
@@ -17761,8 +17789,8 @@ in a shared, interior-mutated object (e.g. <code>Rc&lt;RefCell&lt;T&gt;&gt;</cod
 (a.k.a. the <a href="http://en.wikipedia.org/wiki/Halting_problem">Halting Problem</a>).</p>
 <p>When dealing with third-party untrusted scripts that may be malicious, in order to track evaluation
 progress and force-terminate a script prematurely (for any reason), provide a closure to the
-<a href="/book/engine/hello-world.html"><code>Engine</code></a> via <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_progress"><code>Engine::on_progress</code></a>.</p>
-<p>The closure passed to <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_progress"><code>Engine::on_progress</code></a> will be called once for every operation.</p>
+<a href="/book/engine/hello-world.html"><code>Engine</code></a> via <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_progress"><code>Engine::on_progress</code></a>.</p>
+<p>The closure passed to <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_progress"><code>Engine::on_progress</code></a> will be called once for every operation.</p>
 <p>Progress tracking is disabled with the <a href="/book/start/features.html"><code>unchecked</code></a> feature.</p>
 <h2 id="examples-16"><a class="header" href="#examples-16">Examples</a></h2>
 <h3 id="periodic-logging"><a class="header" href="#periodic-logging">Periodic Logging</a></h3>
@@ -17793,7 +17821,7 @@ engine.on_progress(move |_| {
     }
 });</code></pre>
 <h2 id="function-signature-of-callback"><a class="header" href="#function-signature-of-callback">Function Signature of Callback</a></h2>
-<p>The signature of the closure to pass to <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_progress"><code>Engine::on_progress</code></a> is as follows.</p>
+<p>The signature of the closure to pass to <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_progress"><code>Engine::on_progress</code></a> is as follows.</p>
 <blockquote>
 <pre><code class="language-rust">Fn(operations: u64) -&gt; Option&lt;Dynamic&gt;</code></pre>
 </blockquote>
@@ -18175,6 +18203,24 @@ one CPU cycle to execute.</p>
 
 </div>
 
+<div id="admonition-it-is-different-for-rhai-grain" class="admonition admonish-warning" role="note" aria-labelledby="admonition-it-is-different-for-rhai-grain-title">
+<div class="admonition-title">
+<div id="admonition-it-is-different-for-rhai-grain-title">
+<p>It is different for Rhai Grain</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-it-is-different-for-rhai-grain"></a>
+</div>
+
+<div>
+<p><a href="/book/grain/index.html">Rhai Grain</a> counts operations differently.  The <a href="/book/grain/compiler-vm.html">bytecodes</a> are designed to run <em>fast</em> and <em>lean</em>,
+without counting each individual instruction.  <em>Ticks</em> are where operations are counted, and they
+only occur for <em>loops</em> (e.g. <code>while</code>, <code>for</code> etc.) - both upon entry and when they jump backwards.</p>
+<p>Therefore, do not assume that the <a href="/book/grain/index.html">Rhai Grain</a> operations count to be the same as evaluating the <a href="/book/engine/compile.html"><code>AST</code></a>.</p>
+</div>
+
+</div>
+
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="maximum-number-of-variables"><a class="header" href="#maximum-number-of-variables">Maximum Number of Variables</a></h1>
 <p>Rhai by default does not limit how many <a href="/book/language/variables.html">variables</a>/<a href="/book/language/constants.html">constants</a> can be defined within a single <a href="/book/engine/scope.html"><code>Scope</code></a>.</p>
@@ -18278,12 +18324,14 @@ engine.set_max_modules(0);      // disallow loading any module (maximum = zero)
 engine.set_max_modules(1000);   // set to a large number for effectively unlimited modules</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="maximum-call-stack-depth"><a class="header" href="#maximum-call-stack-depth">Maximum Call Stack Depth</a></h1>
-<p>In Rhai, it is trivial for a function call to perform <em>infinite recursion</em> (or a very deeply-nested
+<p>In Rhai, it is trivial for a <a href="/book/language/functions.html">function</a> call to perform <em>infinite recursion</em> (or a very deeply-nested
 recursion) such that all stack space is exhausted.</p>
 <pre><code class="language-rust">// This is a function that, when called, recurses forever.
 fn recurse_forever() {
     recurse_forever();
 }</code></pre>
+<p>It is harder to achieve on native Rust functions, but still possible – e.g. the built-in <code>==</code>
+comparison operator calls the <code>==</code> function for every element of an <a href="/book/language/arrays.html">array</a>, doing so recursively.</p>
 <div id="admonition-main-stack-size" class="admonition admonish-info side" role="note" aria-labelledby="admonition-main-stack-size-title">
 <div class="admonition-title">
 <div id="admonition-main-stack-size-title">
@@ -18300,7 +18348,7 @@ fn recurse_forever() {
 
 </div>
 
-<p>Because of its intended embedded usage, Rhai, by default, limits function calls to a maximum depth
+<p>Because of its intended embedded usage, Rhai, by default, limits <a href="/book/language/functions.html">function</a> calls to a maximum depth
 of 64 levels (8 levels in debug build) in order to fit into most platforms’ default stack sizes.</p>
 <p>This limit may be changed via the <a href="/book/engine/options.html"><code>Engine::set_max_call_levels</code></a> method.</p>
 <p>A script exceeding the maximum call stack depth will terminate with an error result.</p>
@@ -18321,7 +18369,7 @@ engine.set_max_call_levels(0);      // allow no function calls at all (max depth
 
 <div>
 <p>When setting this limit, care must be also be taken to the evaluation depth of each <em>statement</em>
-within a function.</p>
+within a <a href="/book/language/functions.html">function</a>.</p>
 <p>It is entirely possible for a malicious script to embed a recursive call deep inside a nested
 expression or statements block (see <a href="/book/safety/max-stmt-depth.html">maximum statement depth</a>).</p>
 <pre><code class="language-rust">fn bad_function(n) {
@@ -19364,7 +19412,7 @@ are imported recursively.</p>
 </div>
 
 <div>
-<p>For the complete <a href="/book/engine/compile.html"><code>AST</code></a> API, refer to the <a href="https://docs.rs/rhai/1.27.0/rhai/struct.AST.html">documentation</a> online.</p>
+<p>For the complete <a href="/book/engine/compile.html"><code>AST</code></a> API, refer to the <a href="https://docs.rs/rhai/1.28.0/rhai/struct.AST.html">documentation</a> online.</p>
 </div>
 
 </div>
@@ -19749,8 +19797,8 @@ current evaluation state to be accessed and/or modified.</p>
 <tr><td><code>this_ptr()</code></td><td style="text-align: center"></td><td style="text-align: center"><a href="/book/language/dynamic.html"><code>Option&lt;&amp;Dynamic&gt;</code></a></td><td>reference to the current bound <code>this</code> pointer, if any</td></tr>
 <tr><td><code>this_ptr_mut()</code></td><td style="text-align: center"></td><td style="text-align: center"><a href="/book/language/dynamic.html"><code>&amp;mut Option&lt;&amp;mut Dynamic&gt;</code></a></td><td>mutable reference to the current bound <code>this</code> pointer, if any</td></tr>
 <tr><td><code>call_level()</code></td><td style="text-align: center"></td><td style="text-align: center"><code>usize</code></td><td>the current nesting level of <a href="/book/language/functions.html">function</a> calls</td></tr>
-<tr><td><code>global_runtime_state()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.27.0/rhai/struct.GlobalRuntimeState.html"><code>&amp;GlobalRuntimeState</code></a></td><td>reference to the current <a href="https://docs.rs/rhai/1.27.0/rhai/struct.GlobalRuntimeState.html">global runtime state</a></td></tr>
-<tr><td><code>global_runtime_state_mut()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.27.0/rhai/struct.GlobalRuntimeState.html"><code>&amp;mut &amp;mut GlobalRuntimeState</code></a></td><td>mutable reference to the current <a href="https://docs.rs/rhai/1.27.0/rhai/struct.GlobalRuntimeState.html">global runtime state</a></td></tr>
+<tr><td><code>global_runtime_state()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.28.0/rhai/struct.GlobalRuntimeState.html"><code>&amp;GlobalRuntimeState</code></a></td><td>reference to the current <a href="https://docs.rs/rhai/1.28.0/rhai/struct.GlobalRuntimeState.html">global runtime state</a></td></tr>
+<tr><td><code>global_runtime_state_mut()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.28.0/rhai/struct.GlobalRuntimeState.html"><code>&amp;mut &amp;mut GlobalRuntimeState</code></a></td><td>mutable reference to the current <a href="https://docs.rs/rhai/1.28.0/rhai/struct.GlobalRuntimeState.html">global runtime state</a></td></tr>
 <tr><td><code>debugger()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a>, <a href="/book/start/features.html"><code>debugging</code></a></td><td style="text-align: center"><a href="/book/engine/debugging/debugger.html"><code>Option&lt;&amp;debugger::Debugger&gt;</code></a></td><td>reference to the <a href="/book/engine/debugging/debugger.html">debugging interface</a>, if any</td></tr>
 <tr><td><code>debugger_mut()</code></td><td style="text-align: center"><a href="/book/start/features.html"><code>internals</code></a>, <a href="/book/start/features.html"><code>debugging</code></a></td><td style="text-align: center"><a href="/book/engine/debugging/debugger.html"><code>Option&lt;&amp;mut debugger::Debugger&gt;</code></a></td><td>mutable reference to the <a href="/book/engine/debugging/debugger.html">debugging interface</a>, if any</td></tr>
 <tr><td><code>new_frame()</code></td><td style="text-align: center"></td><td style="text-align: center"><code>EvalContextFrameGuard</code></td><td>create a new frame that automatically restores field values upon <code>Drop</code></td></tr>
@@ -20035,9 +20083,9 @@ are parsed in the order defined within the <a href="/book/engine/custom-syntax.h
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="remap-tokens-during-parsing"><a class="header" href="#remap-tokens-during-parsing">Remap Tokens During Parsing</a></h1>
 <p>The Rhai <a href="/book/engine/hello-world.html"><code>Engine</code></a> first parses a script into a stream of <em>tokens</em>.</p>
-<p>Tokens have the type <a href="https://docs.rs/rhai/1.27.0/rhai/enum.Token.html"><code>Token</code></a> which is only exported under <a href="/book/start/features.html"><code>internals</code></a>.</p>
-<p>The function <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_parse_token"><code>Engine::on_parse_token</code></a>, available only under <a href="/book/start/features.html"><code>internals</code></a>, allows registration of a
-<em>mapper function</em> that converts (remaps) a <a href="https://docs.rs/rhai/1.27.0/rhai/enum.Token.html"><code>Token</code></a> into another.</p>
+<p>Tokens have the type <a href="https://docs.rs/rhai/1.28.0/rhai/enum.Token.html"><code>Token</code></a> which is only exported under <a href="/book/start/features.html"><code>internals</code></a>.</p>
+<p>The function <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_parse_token"><code>Engine::on_parse_token</code></a>, available only under <a href="/book/start/features.html"><code>internals</code></a>, allows registration of a
+<em>mapper function</em> that converts (remaps) a <a href="https://docs.rs/rhai/1.28.0/rhai/enum.Token.html"><code>Token</code></a> into another.</p>
 <div id="admonition-hot-tips-use-as-safety-checks" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-hot-tips-use-as-safety-checks-title">
 <div class="admonition-title">
 <div id="admonition-hot-tips-use-as-safety-checks-title">
@@ -20067,13 +20115,13 @@ situations during parsing.</p>
 </div>
 
 <div>
-<p>Raise a parse error by returning <a href="https://docs.rs/rhai/1.27.0/rhai/enum.Token.html#variant.LexError"><code>Token::LexError</code></a>
+<p>Raise a parse error by returning <a href="https://docs.rs/rhai/1.28.0/rhai/enum.Token.html#variant.LexError"><code>Token::LexError</code></a>
 as the mapped token.</p>
 </div>
 
 </div>
 
-<p>The function signature passed to <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.on_parse_token"><code>Engine::on_parse_token</code></a> takes the following form.</p>
+<p>The function signature passed to <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.on_parse_token"><code>Engine::on_parse_token</code></a> takes the following form.</p>
 <blockquote>
 <pre><code class="language-rust">Fn(token: Token, pos: Position, state: &amp;TokenizeState) -&gt; Token</code></pre>
 </blockquote>
@@ -20084,9 +20132,9 @@ as the mapped token.</p>
 <tr><th>Parameter</th><th style="text-align: center">Type</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>token</code></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.27.0/rhai/enum.Token.html"><code>Token</code></a></td><td>the next symbol parsed</td></tr>
-<tr><td><code>pos</code></td><td style="text-align: center"><code>Position</code></td><td>location of the <a href="https://docs.rs/rhai/1.27.0/rhai/enum.Token.html">token</a></td></tr>
-<tr><td><code>state</code></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.27.0/rhai/struct.TokenizeState.html"><code>&amp;TokenizeState</code></a></td><td>current state of the tokenizer</td></tr>
+<tr><td><code>token</code></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.28.0/rhai/enum.Token.html"><code>Token</code></a></td><td>the next symbol parsed</td></tr>
+<tr><td><code>pos</code></td><td style="text-align: center"><code>Position</code></td><td>location of the <a href="https://docs.rs/rhai/1.28.0/rhai/enum.Token.html">token</a></td></tr>
+<tr><td><code>state</code></td><td style="text-align: center"><a href="https://docs.rs/rhai/1.28.0/rhai/struct.TokenizeState.html"><code>&amp;TokenizeState</code></a></td><td>current state of the tokenizer</td></tr>
 </tbody>
 </table>
 </div>
@@ -20327,6 +20375,8 @@ understanding of the code’s intent.</p>
 
 </div>
 
+<p>For a grammar-driven alternative to writing a custom parser by hand, see
+<a href="#generate-from-ebnf-grammar">Generate From EBNF Grammar</a>.</p>
 <h2 id="how-to-do-it"><a class="header" href="#how-to-do-it">How to Do It</a></h2>
 <h3 id="step-one--design-the-syntax"><a class="header" href="#step-one--design-the-syntax">Step One – Design The Syntax</a></h3>
 <p>A custom syntax is simply a list of symbols.</p>
@@ -20979,6 +21029,12 @@ no <code>look_ahead</code> parameter.</p>
 </div>
 <p>Return <code>Ok(Some("$raw$"))</code> to indicate that the next token should simply be the next character in
 the script text. No processing is performed. Whitespaces and <a href="/book/language/comments.html">comments</a> are passed verbatim.</p>
+<p>When a requested <code>$raw$</code> character reaches end-of-input, the parser is called
+once more with an empty string appended to <code>symbols</code>. It can return <code>Ok(None)</code>
+to finish or an error to reject unterminated input. Returning <code>Ok(Some(_))</code> at
+end-of-input produces an unexpected end-of-input error.</p>
+<p>Existing parsers that relied on silent EOF termination must handle this empty
+symbol explicitly. An actual raw NUL character is <code>"\0"</code>, not an empty string.</p>
 <h2 id="example-19"><a class="header" href="#example-19">Example</a></h2>
 <pre><code class="language-rust">// Common strings as clonable 'ImmutableString'
 let raw_str: ImmutableString = "$raw$".into();
@@ -20995,8 +21051,8 @@ engine.register_custom_syntax_without_look_ahead_raw(
 
         // At every iteration, the last symbol is the new one
         let r = match symbols.last().unwrap().as_str() {
-            // Terminate parsing when we see `;`
-            ";" =&gt; None,
+            // Terminate parsing on `;` or end-of-input
+            ";" | "" =&gt; None,
             // Variable substitution -- parse the following as a block
             "{" =&gt; Some(inner_str.clone()), // return '$inner$'
             // Block parsed, replace it with `?` as parameter
@@ -21060,6 +21116,1021 @@ let records = SELECT
 @2 = 100.0
 @3 = 1000.0</code></pre>
 <p>that the implementation function can take to query for data from a backend database.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="generate-from-ebnf-grammar"><a class="header" href="#generate-from-ebnf-grammar">Generate From EBNF Grammar</a></h1>
+<h2 id="the-custom-syntax-generator"><a class="header" href="#the-custom-syntax-generator">The Custom Syntax Generator</a></h2>
+<p>The experimental <code>rhai-syntax-gen</code> tool generates Rust registration code for
+<a href="/book/engine/custom-syntax.html">custom syntax</a> from a small subset of <a href="https://github.com/rust-analyzer/ungrammar">Ungrammar</a> notation, extended with
+bounded and unbounded repetition.</p>
+<p>The grammar describes the <em>shape</em> of the syntax. Generated code registers a
+custom parser and delivers named captures and branch choices to handwritten
+Rust handlers. Rhai itself parses expressions and statements blocks; the
+handler decides whether to evaluate them.</p>
+<div id="admonition-important-use-the-supported-subset" class="admonition admonish-warning" role="note" aria-labelledby="admonition-important-use-the-supported-subset-title">
+<div class="admonition-title">
+<div id="admonition-important-use-the-supported-subset-title">
+<p>Important: Use the supported subset</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-important-use-the-supported-subset"></a>
+</div>
+
+<div>
+<p>The input is <a href="https://github.com/rust-analyzer/ungrammar">Ungrammar</a> with generator-specific extensions, <strong>not arbitrary
+EBNF</strong>. The generator rejects unsupported and ambiguous grammars rather than
+trying to infer the intended parse.</p>
+<p>See the <a href="#grammar-reference">grammar reference</a>.</p>
+</div>
+
+</div>
+
+<h2 id="typical-workflow"><a class="header" href="#typical-workflow">Typical Workflow</a></h2>
+<ol>
+<li>
+<p>Write a <a href="https://github.com/rust-analyzer/ungrammar">grammar</a> and generate a Rust registration file.</p>
+</li>
+<li>
+<p>Implement handlers for the generated registration.</p>
+</li>
+<li>
+<p>Register the <a href="/book/engine/custom-syntax.html">custom syntax</a> on an <a href="/book/engine/hello-world.html"><code>Engine</code></a> and test it with actual scripts.</p>
+</li>
+<li>
+<p>Check in both grammar and generated code, and check regeneration in CI.</p>
+</li>
+</ol>
+<p>Start with <a href="#getting-started-1">Getting Started</a>, then see
+<a href="#implementing-handlers">Implementing Handlers</a> for capture and evaluation examples.</p>
+<p>The <a href="#branches-and-ambiguity">branching guide</a> explains shared keywords and one-token
+lookahead; <a href="#regeneration-and-project-layout">Regeneration and Project Layout</a> covers the CLI and
+working with multiple grammars.</p>
+<div id="admonition-custom-syntax-is-still-custom-syntax" class="admonition admonish-tip" role="note" aria-labelledby="admonition-custom-syntax-is-still-custom-syntax-title">
+<div class="admonition-title">
+<div id="admonition-custom-syntax-is-still-custom-syntax-title">
+<p>Custom syntax is still custom syntax</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-custom-syntax-is-still-custom-syntax"></a>
+</div>
+
+<div>
+<p>The generator uses the low-level custom-syntax API. The usual advice to prefer
+ordinary language syntax and <a href="/book/engine/custom-op.html">custom operators</a> where possible still applies.</p>
+</div>
+
+</div>
+
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="getting-started-1"><a class="header" href="#getting-started-1">Getting Started</a></h1>
+<p>This example defines <code>compute</code>, which evaluates a captured expression and
+returns its value.</p>
+<h2 id="install-the-generator"><a class="header" href="#install-the-generator">Install the Generator</a></h2>
+<p>From the Rhai source repository:</p>
+<pre><code class="language-sh">cargo install --path . --bin rhai-syntax-gen --features bin-features
+</code></pre>
+<p>Alternatively, run it directly from the repository:</p>
+<pre><code class="language-sh">cargo run --features bin-features --bin rhai-syntax-gen -- --help
+</code></pre>
+<p><a href="/book/start/features.html"><code>bin-features</code></a> enables the optional <a href="https://github.com/rust-analyzer/ungrammar"><code>ungrammar</code></a> dependency.</p>
+<div id="admonition-info" class="admonition admonish-info small" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title">
+<p>Info</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-info"></a>
+</div>
+
+<div>
+<p>The generator is a build-time tool; the application does not need <a href="https://github.com/rust-analyzer/ungrammar"><code>ungrammar</code></a>
+at runtime.</p>
+</div>
+
+</div>
+
+<h2 id="write-the-grammar"><a class="header" href="#write-the-grammar">Write the Grammar</a></h2>
+<p>In the application, create a directory holding a module (say, <code>compute_syntax</code>) for the <a href="/book/engine/custom-syntax.html">custom syntax</a>,
+then put in a grammar file <code>compute_syntax/compute.ungram</code>:</p>
+<pre><code class="language-ungram">Compute = 'compute' value:'$expr$'
+</code></pre>
+<p><code>compute</code> is the starting keyword, and <code>value</code> names the expression captured
+by <code>$expr$</code>. Single quotes here are grammar notation, not Rhai string literals.</p>
+<h2 id="generate-registration-and-stubs"><a class="header" href="#generate-registration-and-stubs">Generate Registration and Stubs</a></h2>
+<p>From the application directory, run the installed generator:</p>
+<pre><code class="language-sh">cd ./compute_syntax
+
+rhai-syntax-gen --grammar compute.ungram --output compute_syntax.generated --callbacks callbacks.rs --callbacks-module compute_syntax
+</code></pre>
+<h3 id="output-files"><a class="header" href="#output-files">Output files</a></h3>
+<p><code>compute_syntax/compute_syntax.generated</code> contains the parser, capture types, and
+registration function.</p>
+<p><code>compute_syntax/callbacks.rs</code> is an optional starting point for the implementation.</p>
+<p>The generated stub imports the capture types from <code>crate::compute_syntax</code>, matching <code>--callbacks-module</code>.</p>
+<div id="admonition-the-stub-needs-to-be-implemented" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-the-stub-needs-to-be-implemented-title">
+<div class="admonition-title">
+<div id="admonition-the-stub-needs-to-be-implemented-title">
+<p>The stub needs to be implemented</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-the-stub-needs-to-be-implemented"></a>
+</div>
+
+<div>
+<p>The callback stub contains <code>todo!()</code> for all handlers and will panic if called.
+Replace them with real implementations.</p>
+<p>The generator creates the stub file only if it does not already exist,
+so later runs preserve handwritten code.</p>
+</div>
+
+</div>
+
+<h2 id="implement-a-handler"><a class="header" href="#implement-a-handler">Implement a Handler</a></h2>
+<p>Replace <code>todo!()</code> in the stub <code>src/callbacks.rs</code>:</p>
+<pre><code class="language-rust">use crate::compute_syntax::{SyntaxCaptureValue, SyntaxCaptures};
+use rhai::{Dynamic, EvalAltResult, EvalContext};
+
+pub fn handle_compute&lt;'a&gt;(
+    context: &amp;mut EvalContext,
+    captures: SyntaxCaptures&lt;'a&gt;,
+) -&gt; Result&lt;Dynamic, Box&lt;EvalAltResult&gt;&gt; {
+    let capture = captures
+        .captures
+        .iter()
+        .find(|capture| capture.name == "value")
+        .ok_or("missing value capture")?;
+
+    match &amp;capture.value {
+        SyntaxCaptureValue::Expression(expression) =&gt; {
+            context.eval_expression_tree(expression)
+        }
+        _ =&gt; Err("expected an expression capture".into()),
+    }
+}</code></pre>
+<div id="admonition-warning-10" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title-10">
+<p>Warning</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-warning-10"></a>
+</div>
+
+<div>
+<p>There should be one handler function for every rule.</p>
+<p>The expression is <em>not</em> evaluated during parsing.</p>
+<p>The handler explicitly evaluates it in the current <a href="/book/engine/eval-context.html"><code>EvalContext</code></a>
+and returns the resulting <a href="/book/language/dynamic.html"><code>Dynamic</code></a>, propagating any evaluation error.</p>
+</div>
+
+</div>
+
+<h2 id="register-and-run"><a class="header" href="#register-and-run">Register and Run</a></h2>
+<pre><code class="language-rust">// Pull in the generated parser
+mod compute_syntax_parser {
+    include!("./compute_syntax/compute_syntax.generated");
+}
+
+let mut engine = Engine::new();
+
+// Register the 'compute' custom syntax
+compute_syntax_parser::register_compute(&amp;mut engine, crate::compute_syntax::handle_compute)?;
+
+let result = engine.eval::&lt;INT&gt;("compute (40 + 2)")?;
+assert_eq!(result, 42);</code></pre>
+<p>The generated parser runs when a script is parsed.</p>
+<p>The implementation handler runs when the custom syntax is evaluated;
+a compiled script may invoke it multiple times.</p>
+<p>Check the grammar, generated registration, and handler into the application
+repository.</p>
+<div id="admonition-version-check" class="admonition admonish-info small" role="note" aria-labelledby="admonition-version-check-title">
+<div class="admonition-title">
+<div id="admonition-version-check-title">
+<p>Version check</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-version-check"></a>
+</div>
+
+<div>
+<p>See <a href="#regeneration-and-project-layout">Regeneration and Project Layout</a> for checking that
+generated code stays current.</p>
+</div>
+
+</div>
+
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="grammar-reference"><a class="header" href="#grammar-reference">Grammar Reference</a></h1>
+<h2 id="things-to-know"><a class="header" href="#things-to-know">Things to Know</a></h2>
+<ul>
+<li>
+<p>Each <a href="https://github.com/rust-analyzer/ungrammar">Ungrammar</a> node becomes a generated <code>register_</code><em>node</em> function with a
+normalized snake_case Rust name.</p>
+</li>
+<li>
+<p>For example, <code>UserRead</code> becomes <code>register_user_read</code> and <code>HTTPServer</code> becomes
+<code>register_http_server</code>.</p>
+</li>
+<li>
+<p>Callback stubs use the same conversion, for example <code>handle_user_read</code>.</p>
+</li>
+<li>
+<p>Names that normalize to the same Rust identifier are rejected.</p>
+</li>
+<li>
+<p>When upgrading generated code from the earlier lowercase-only naming scheme,
+update existing callback files and registration call sites manually; callback
+files are write-once.</p>
+</li>
+<li>
+<p>Single-quoted strings denote syntax tokens – they are not Rhai characters.</p>
+</li>
+</ul>
+<h2 id="example-20"><a class="header" href="#example-20">Example</a></h2>
+<pre><code class="language-text">Find = 'find' target:'$expr$' ('where' filter:'$expr$')? ('order' key:'$ident$'){1,3} mode:('ascending' | 'descending')
+</code></pre>
+<p>This grammar accepts:</p>
+<pre><code class="language-rust">find 42 order name ascending
+
+find 42 where true order name order age descending</code></pre>
+<p>The <code>filter</code> capture is absent without <code>where</code>. Each <code>order</code> clause supplies
+another capture named <code>key</code>; <code>mode</code> identifies the selected alternative.</p>
+<h2 id="supported-constructs"><a class="header" href="#supported-constructs">Supported Constructs</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Construct</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td>Literal token</td><td><code>'find'</code>, <code>'('</code>, <code>')'</code></td></tr>
+<tr><td>Rhai marker</td><td><code>'$ident$'</code>, <code>'$expr$'</code>, <code>'$block$'</code>, <code>'$raw$'</code></td></tr>
+<tr><td>Named capture</td><td><code>value:'$expr$'</code>, <code>group:('(' '$expr$' ')')</code></td></tr>
+<tr><td>Sequence and grouping</td><td><code>'open' '(' '$expr$' ')'</code></td></tr>
+<tr><td>Alternative</td><td><code>('small' | 'large')</code></td></tr>
+<tr><td>Optional clause</td><td><code>('where' filter:'$expr$')?</code></td></tr>
+<tr><td>Repetition</td><td><code>('step')*</code>, <code>('step')+</code>, <code>('step'){2,}</code></td></tr>
+<tr><td>Repetition (bounded)</td><td><code>('step'){0,2}</code>, <code>('step'){2}</code></td></tr>
+<tr><td>Separated repetition</td><td><code>List = 'list' '[' item:'$ident$',* ']'</code></td></tr>
+<tr><td>Node reference</td><td><code>Query = 'find' Part</code> and <code>Part = 'step'</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>
+<p><code>{n}</code> means exactly <code>n</code> repetitions; <code>{min,max}</code> includes both endpoints.</p>
+</li>
+<li>
+<p><code>*</code> means zero or more repetitions, <code>+</code> means one or more, and <code>{min,}</code>
+means at least <code>min</code> with no maximum.</p>
+</li>
+<li>
+<p>Every named node, including a referenced node, is also validated and generated as a rule.</p>
+</li>
+<li>
+<p>Each syntax path must start with a literal discriminator and cannot be empty.</p>
+</li>
+<li>
+<p>Recursive references, unsupported markers, and duplicate or ambiguous patterns are rejected.</p>
+</li>
+</ul>
+<h2 id="unbounded-repetitions"><a class="header" href="#unbounded-repetitions">Unbounded Repetitions</a></h2>
+<h3 id="example-1-2"><a class="header" href="#example-1-2">Example</a></h3>
+<pre><code class="language-ungram">Steps = 'steps' 'step'* 'done'
+
+Orders = 'orders' ('order' key:'$ident$')+ 'done'
+
+AtLeastTwo = 'at_least_two' 'step'{2,} 'done'
+</code></pre>
+<p><code>orders order name order age done</code> supplies two <code>key</code> captures.
+Repeats also report <a href="#choices">numeric count choices</a>.</p>
+<p>An unbounded repeat’s body must consume at least one segment on every match.
+The generator checks this by walking only non-consuming graph edges from the
+body’s entry to its end, including optional paths and nested repeat controls.
+If the end is reachable without consuming a segment, the grammar is rejected.</p>
+<p>For example, <code>('step'?)*</code> and <code>('step'*)+</code> are rejected because their bodies can
+match nothing. <code>'step'* 'step'*</code> is also rejected because multiple splits of the
+same input are ambiguous.</p>
+<div id="admonition-warning-you-trust-the-script-if-you-dont-specify-a-maximum" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-warning-you-trust-the-script-if-you-dont-specify-a-maximum-title">
+<div class="admonition-title">
+<div id="admonition-warning-you-trust-the-script-if-you-dont-specify-a-maximum-title">
+<p>Warning: You trust the script if you don’t specify a maximum</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-warning-you-trust-the-script-if-you-dont-specify-a-maximum"></a>
+</div>
+
+<div>
+<p>Omitting the maximum opts into trusting the script’s repetition length.</p>
+<p>The generated parser imposes no hidden runtime count cap.
+Specify <code>{min,max}</code> when the syntax needs an explicit bound.</p>
+</div>
+
+</div>
+
+<div id="admonition-parsing-long-clauses" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-parsing-long-clauses-title">
+<div class="admonition-title">
+<div id="admonition-parsing-long-clauses-title">
+<p>Parsing long clauses</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-parsing-long-clauses"></a>
+</div>
+
+<div>
+<p>Very long, unbounded repeats can be expensive to parse.</p>
+</div>
+
+</div>
+
+<h3 id="separated-repetitions"><a class="header" href="#separated-repetitions">Separated Repetitions</a></h3>
+<p>A single bare punctuation character immediately before <code>*</code> or <code>+</code> separates
+the repeated unit from the next occurrence.</p>
+<p>For example:</p>
+<pre><code class="language-ungram">List = 'list' '[' item:'$ident$',* ']'
+</code></pre>
+<p>matches comma-separated identifiers, including an empty list, while:</p>
+<pre><code class="language-ungram">Dotted = 'dotted' '[' item:'$ident$'.+ ']'
+</code></pre>
+<p>matches one or more dot-separated identifiers.</p>
+<p>The unit, separator, and repeat operator must be adjacent;
+whitespace on either side disables this extension.</p>
+<p>Longer punctuation runs are rejected because Rhai may tokenize them as one operator.</p>
+<p>Separators occur only between items, so trailing separators are not accepted.</p>
+<p>Quoted Ungrammar terminals keep their standard meaning, so <code>'item' ','*</code> is one
+<code>item</code> followed by zero or more commas.</p>
+<h2 id="generation-limits"><a class="header" href="#generation-limits">Generation Limits</a></h2>
+<p>Explicit bounds must fit the generator platform’s <code>usize</code>.
+The following limits apply to generation:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Limit</th><th>Maximum</th></tr>
+</thead>
+<tbody>
+<tr><td>Normalized grammar</td><td>4 MiB (4,194,304 bytes)</td></tr>
+<tr><td>Repetition nesting</td><td>128 levels</td></tr>
+<tr><td>Graph lowering depth</td><td>256 levels per rule</td></tr>
+<tr><td>Graph size</td><td>65,536 nodes</td></tr>
+<tr><td>Lookahead states</td><td>16,384 total</td></tr>
+<tr><td>Lookahead traversal</td><td>1,000,000 steps total</td></tr>
+</tbody>
+</table>
+</div>
+<div id="admonition-what-these-limits-mean" class="admonition admonish-note small" role="note" aria-labelledby="admonition-what-these-limits-mean-title">
+<div class="admonition-title">
+<div id="admonition-what-these-limits-mean-title">
+<p>What these limits mean</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-what-these-limits-mean"></a>
+</div>
+
+<div>
+<p>These are generator limits, not limits on a running Rhai script.</p>
+<p>If generation hits a limit, reduce repetition bounds or nesting,
+or give overlapping clauses more distinct literal prefixes.</p>
+</div>
+
+</div>
+
+<div id="admonition-tldr--grammar-size-considerations" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-tldr--grammar-size-considerations-title">
+<div class="admonition-title">
+<div id="admonition-tldr--grammar-size-considerations-title">
+<p>TL;DR – Grammar size considerations</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-tldr--grammar-size-considerations"></a>
+</div>
+
+<div>
+<p>Each repeat stores one copy of its body, with per-path counters for nested repeats.</p>
+<p>Fixed sequences have a precomputed capture layout and need no graph interpreter
+in a module containing only fixed sequences.</p>
+<p>Validation tracks bounded counters exactly and saturates unbounded counters at
+their minimum, since further occurrences have the same possible continuations.
+Large explicit bounds, nested counters, and overlapping prefixes can still
+increase the number of validation states and exhaust the analysis limits.</p>
+</div>
+
+</div>
+
+<h2 id="markers"><a class="header" href="#markers">Markers</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Marker</th><th>Meaning</th><th>Handler capture</th></tr>
+</thead>
+<tbody>
+<tr><td><code>$ident$</code></td><td>an identifier</td><td>unevaluated identifier expression</td></tr>
+<tr><td><code>$expr$</code></td><td>a Rhai expression</td><td>unevaluated expression</td></tr>
+<tr><td><code>$block$</code></td><td>a statements block</td><td>unevaluated block expression</td></tr>
+<tr><td><code>$raw$</code></td><td>raw characters</td><td>text from a character callback</td></tr>
+</tbody>
+</table>
+</div>
+<div id="admonition-limited-markers-support" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-limited-markers-support-title">
+<div class="admonition-title">
+<div id="admonition-limited-markers-support-title">
+<p>Limited markers support</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-limited-markers-support"></a>
+</div>
+
+<div>
+<p>Unlike the full <a href="/book/engine/custom-syntax.html">custom syntax</a> API, only these four markers are supported.</p>
+</div>
+
+</div>
+
+<h3 id="raw-rules"><a class="header" href="#raw-rules"><code>$raw$</code> rules</a></h3>
+<div id="admonition-see-also-12" class="admonition admonish-info side" role="note" aria-labelledby="admonition-see-also-title">
+<div class="admonition-title">
+<div id="admonition-see-also-title-12">
+<p>See also</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-see-also-12"></a>
+</div>
+
+<div>
+<p>See <a href="#capturing-raw-text">Capturing Raw Text</a> for the callback and
+its termination behavior.</p>
+</div>
+
+</div>
+
+<p>A rule containing <code>$raw$</code> uses no look-ahead. After the starting keyword it
+must be a fixed sequence: alternatives, optional clauses, and variable-count
+repetitions are not supported.</p>
+<p>The starting keyword also cannot be shared with any other rule.</p>
+<p><code>$raw$</code> must immediately follow a literal, not another marker. A literal can
+separate an expression or another marker from <code>$raw$</code>.</p>
+<p>Other rules in the same grammar retain their usual look-ahead behavior.</p>
+<h2 id="implementation-1"><a class="header" href="#implementation-1">Implementation</a></h2>
+<p>See <a href="#implementing-handlers">Implementing Handlers</a> for inspecting and evaluating captured expressions.</p>
+<div id="admonition-expression-boundaries" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-expression-boundaries-title">
+<div class="admonition-title">
+<div id="admonition-expression-boundaries-title">
+<p>Expression boundaries</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-expression-boundaries"></a>
+</div>
+
+<div>
+<p>Test real scripts with your grammar, especially expressions adjacent to clause
+keywords and ordinary postfix access after a completed syntax.</p>
+<p>A successful generation does not replace tests of the behavior your application expects.</p>
+</div>
+
+</div>
+
+<div id="admonition-danger" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-danger-title">
+<div class="admonition-title">
+<div id="admonition-danger-title">
+<p>Danger</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-danger"></a>
+</div>
+
+<div>
+<p>Generated code uses <code>Engine::register_custom_syntax_with_state_raw</code> for ordinary
+rules and <code>Engine::register_custom_syntax_without_look_ahead_raw</code> for <code>$raw$</code> rules.</p>
+<p>Custom operators or disabled symbols needed by a grammar must be registered on the
+<a href="/book/engine/hello-world.html"><code>Engine</code></a> by the embedding application, as required by that API.</p>
+<p>Grammar too complex are rejected; see <a href="#branches-and-ambiguity">Branches and Ambiguity</a>.</p>
+</div>
+
+</div>
+
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="implementing-handlers"><a class="header" href="#implementing-handlers">Implementing Handlers</a></h1>
+<h2 id="signature"><a class="header" href="#signature">Signature</a></h2>
+<blockquote>
+<p><code>Fn(&amp;mut EvalContext, SyntaxCaptures) -&gt; Result&lt;Dynamic, Box&lt;EvalAltResult&gt;&gt;</code></p>
+</blockquote>
+<p><code>SyntaxCaptures</code> provide the following:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Field</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>captures</code></td><td>all named captures.</td></tr>
+<tr><td><code>branches</code></td><td>all branch choices.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="examples-18"><a class="header" href="#examples-18">Examples</a></h2>
+<div id="admonition-see-also-13" class="admonition admonish-info side" role="note" aria-labelledby="admonition-see-also-title">
+<div class="admonition-title">
+<div id="admonition-see-also-title-13">
+<p>See also</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-see-also-13"></a>
+</div>
+
+<div>
+<p>See <a href="#getting-started-1">Getting Started</a> for a complete application.</p>
+</div>
+
+</div>
+
+<p>The examples below show techniques inside a handler whose generated types are in
+<code>crate::generated_syntax</code>.</p>
+<h2 id="evaluate-an-expression"><a class="header" href="#evaluate-an-expression">Evaluate an Expression</a></h2>
+<h3 id="grammar"><a class="header" href="#grammar">Grammar</a></h3>
+<pre><code class="language-ungram">Compute = 'compute' value:'$expr$'
+</code></pre>
+<h3 id="implementation-2"><a class="header" href="#implementation-2">Implementation</a></h3>
+<p>Find the named capture, check its kind, and evaluate it explicitly:</p>
+<pre><code class="language-rust">use crate::generated_syntax::{SyntaxCaptureValue, SyntaxCaptures};
+use rhai::{Dynamic, EvalAltResult, EvalContext};
+
+pub fn handle_compute&lt;'a&gt;(
+    context: &amp;mut EvalContext,
+    captures: SyntaxCaptures&lt;'a&gt;,
+) -&gt; Result&lt;Dynamic, Box&lt;EvalAltResult&gt;&gt; {
+    let capture = captures.captures.iter()
+        .find(|capture| capture.name == "value")
+        .ok_or("missing value capture")?;
+
+    match &amp;capture.value {
+        SyntaxCaptureValue::Expression(expression) =&gt;
+            context.eval_expression_tree(expression),
+        _ =&gt; Err("expected an expression capture".into()),
+    }
+}</code></pre>
+<p>The handler may instead inspect or ignore an expression –
+a handler must explicitly evaluate the expression if that is the intended behavior.</p>
+<p>For example, an implementation for:</p>
+<pre><code class="language-ungram">Inspect = 'inspect' name:'$ident$' '(' input:'$expr$' ')' 'then' body:'$block$'
+</code></pre>
+<p>can evaluate <code>input</code> while leaving <code>body</code> unevaluated:</p>
+<pre><code class="language-rust">inspect item (40 + 2) then { throw "not evaluated"; }</code></pre>
+<h2 id="read-an-identifier"><a class="header" href="#read-an-identifier">Read an Identifier</a></h2>
+<p><code>$ident$</code> is also represented as <code>SyntaxCaptureValue::Expression</code>.</p>
+<p>To read its spelling without resolving a variable, inspect the expression:</p>
+<pre><code class="language-rust">use crate::generated_syntax::SyntaxCaptureValue;
+
+let name = match &amp;capture.value {
+    SyntaxCaptureValue::Expression(expression) =&gt; 
+        expression.get_string_value().ok_or("expected an identifier")?,
+    _ =&gt; return Err("expected an identifier capture".into()),
+};</code></pre>
+<div id="admonition-dont-evaluate-if-you-just-want-the-text" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-dont-evaluate-if-you-just-want-the-text-title">
+<div class="admonition-title">
+<div id="admonition-dont-evaluate-if-you-just-want-the-text-title">
+<p>Don’t evaluate if you just want the text</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-dont-evaluate-if-you-just-want-the-text"></a>
+</div>
+
+<div>
+<p>Evaluating it instead asks Rhai for the variable’s value and may fail
+if the variable is undefined.</p>
+</div>
+
+</div>
+
+<h2 id="match-a-group"><a class="header" href="#match-a-group">Match a Group</a></h2>
+<p>A named literal is a <code>SyntaxCaptureValue::Literal</code>.</p>
+<p>A named group is a <code>SyntaxCaptureValue::Group</code> holding a borrowed slice in segment order.</p>
+<p>A named raw-text marker is a <code>SyntaxCaptureValue::Raw</code>.</p>
+<h3 id="grammar-1"><a class="header" href="#grammar-1">Grammar</a></h3>
+<pre><code class="language-ungram">Inspect = 'inspect' group:('(' input:'$expr$' ')') 'then' body:'$block$'
+</code></pre>
+<h3 id="implementation-1-1"><a class="header" href="#implementation-1-1">Implementation</a></h3>
+<p>Here, <code>group</code> contains <code>(</code>, the unevaluated expression, and <code>)</code>.</p>
+<p>The nested <code>input</code> label also supplies a separate named capture.</p>
+<pre><code class="language-rust">use crate::generated_syntax::SyntaxCaptureValue::{Expression, Group, Literal};
+
+match &amp;capture.value {
+    Group([Literal("("), Expression(expression), Literal(")")]) =&gt; {
+        let value = context.eval_expression_tree(expression)?;
+        // Use 'value' here.
+    }
+    _ =&gt; return Err("expected a parenthesized expression group".into()),
+}</code></pre>
+<h2 id="capturing-raw-text"><a class="header" href="#capturing-raw-text">Capturing Raw Text</a></h2>
+<p><code>$raw$</code> reads Unicode characters without tokenizing them.</p>
+<p>A <code>$raw$</code> rule’s registration takes an additional character callback after the evaluation handler.</p>
+<h3 id="grammar-2"><a class="header" href="#grammar-2">Grammar</a></h3>
+<pre><code class="language-ungram">RawText = 'raw_text' '{' text:'$raw$'
+</code></pre>
+<h3 id="implementation-2-1"><a class="header" href="#implementation-2-1">Implementation</a></h3>
+<pre><code class="language-rust">generated_syntax::register_raw_text(
+    &amp;mut engine,
+    |_, captures| {
+        let capture = captures.captures.iter()
+            .find(|capture| capture.name == "text")
+            .ok_or("missing raw text")?;
+
+        match capture.value {
+            generated_syntax::SyntaxCaptureValue::Raw(text) =&gt; Ok(text.to_owned().into()),
+            _ =&gt; Err("expected raw text".into()),
+        }
+    },
+    |text, ch| {
+        if ch == '}' {
+            false
+        } else {
+            text.push(ch);
+            true
+        }
+    },
+)?;
+
+assert_eq!(engine.eval::&lt;String&gt;("raw_text {hello 🙂}")?, "hello 🙂");</code></pre>
+<h3 id="callback"><a class="header" href="#callback">Callback</a></h3>
+<p>The character callback runs during script compilation.</p>
+<p>The callback receives the accumulated <code>String</code> and the newly read character.</p>
+<p>It returns <code>true</code> to read another character or <code>false</code> to finish.</p>
+<p>The character is always consumed, append it if it belongs in the capture.</p>
+<p>Each <code>$raw$</code> starts with an empty accumulator.</p>
+<p>The evaluation handler receives the resulting text as a borrowed
+<code>SyntaxCaptureValue::Raw</code>, including inside a group.</p>
+<p>The generated callback stub includes a <code>parse_&lt;rule&gt;_raw</code> function to
+implement and pass to registration.</p>
+<p>For a single-character terminator, <code>generated_syntax::raw_until('}')</code>
+is a shortcut for the callback above.</p>
+<p>The terminator cannot also match a following grammar literal. If the
+surrounding Rhai statement needs a semicolon, provide it separately.</p>
+<div id="admonition-warning-eof" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-warning-eof-title">
+<div class="admonition-title">
+<div id="admonition-warning-eof-title">
+<p>Warning: EOF</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-warning-eof"></a>
+</div>
+
+<div>
+<p>If the callback does not finish before EOF, compilation fails with an
+unterminated raw-text error.</p>
+</div>
+
+</div>
+
+<div id="admonition-grammar-restrictions" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-grammar-restrictions-title">
+<div class="admonition-title">
+<div id="admonition-grammar-restrictions-title">
+<p>Grammar restrictions</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-grammar-restrictions"></a>
+</div>
+
+<div>
+<p><code>$raw$</code> rules have additional <a href="#raw-rules">grammar restrictions</a>.</p>
+</div>
+
+</div>
+
+<h2 id="optional-and-repeated-captures"><a class="header" href="#optional-and-repeated-captures">Optional and Repeated Captures</a></h2>
+<h3 id="grammar-3"><a class="header" href="#grammar-3">Grammar</a></h3>
+<pre><code class="language-ungram">Find = 'find' target:'$expr$' ('where' filter:'$expr$')? ('order' key:'$ident$'){1,3} mode:('ascending' | 'descending')
+</code></pre>
+<h3 id="implementation-3"><a class="header" href="#implementation-3">Implementation</a></h3>
+<p>Use <code>find</code> or <code>any</code> on <code>captures.captures</code> to check for the optional <code>filter</code>.</p>
+<p>Repeated labels yield separate captures, so use <code>filter</code> to visit all keys in
+source order:</p>
+<pre><code class="language-rust">for key in captures.captures.iter().filter(|capture| capture.name == "key") {
+    // Inspect each `key.value`.
+}</code></pre>
+<p><code>mode</code> labels an alternative and appears among the branch choices rather than
+as a named capture. See <a href="#branches-and-ambiguity">Branches and Ambiguity</a>.</p>
+<div id="admonition-tip-use-the-strings-interner" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-tip-use-the-strings-interner-title">
+<div class="admonition-title">
+<div id="admonition-tip-use-the-strings-interner-title">
+<p>Tip: Use the strings interner</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-tip-use-the-strings-interner"></a>
+</div>
+
+<div>
+<p>Use <code>context.engine().get_interned_string</code> when the implementation needs to return
+a string.</p>
+</div>
+
+</div>
+
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="branches-and-ambiguity"><a class="header" href="#branches-and-ambiguity">Branches and Ambiguity</a></h1>
+<h2 id="choices"><a class="header" href="#choices">Choices</a></h2>
+<p>Alternative choices are available in <code>captures.branches</code>, in grammar order.</p>
+<h3 id="grammar-4"><a class="header" href="#grammar-4">Grammar</a></h3>
+<pre><code class="language-ungram">Multi = 'multi' size:('small' | 'large') length:('short' | 'long')
+</code></pre>
+<h3 id="implementation-4"><a class="header" href="#implementation-4">Implementation</a></h3>
+<p>For <code>multi large short</code>, the branch list contains:</p>
+<ul>
+<li><code>("size", Some(1))</code></li>
+<li><code>("length", Some(0))</code></li>
+</ul>
+<p>Alternative numbers always count from zero.</p>
+<p>Inspect by label when the syntax contains more than one choice:</p>
+<pre><code class="language-rust">let size = captures.branches.iter().find(|branch| branch.label == "size");
+match size.and_then(|branch| branch.choice) {
+    Some(0) =&gt; { /* small */ }
+    Some(1) =&gt; { /* large */ }
+    _ =&gt; return Err("missing or unexpected size branch".into()),
+}</code></pre>
+<p><code>captures.branch</code> is the last selected branch, provided for compatibility.</p>
+<div id="admonition-main-branch" class="admonition admonish-info small" role="note" aria-labelledby="admonition-main-branch-title">
+<div class="admonition-title">
+<div id="admonition-main-branch-title">
+<p>Main branch</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-main-branch"></a>
+</div>
+
+<div>
+<p>When a match records no choices, the generator supplies one branch named after
+the rule with <code>choice: None</code>. Real choices have <code>choice: Some(alternative)</code>.</p>
+</div>
+
+</div>
+
+<div id="admonition-repetitions" class="admonition admonish-info small" role="note" aria-labelledby="admonition-repetitions-title">
+<div class="admonition-title">
+<div id="admonition-repetitions-title">
+<p>Repetitions</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-repetitions"></a>
+</div>
+
+<div>
+<p>A repetition with more than one allowed positive count records a branch for
+nonzero matches, including <a href="#unbounded-repetitions">unbounded repeats</a>.</p>
+<p>Index <code>0</code> means the smallest allowed positive count, index <code>1</code> means one more,
+and so on. A zero match records no branch for that repeat.</p>
+<p>For example, <code>'step'{1,3}</code> and <code>'step'+</code> report <code>Some(count - 1)</code>,
+<code>'step'{2,}</code> reports <code>Some(count - 2)</code>, and <code>'step'*</code> reports
+<code>Some(count - 1)</code> for positive counts.</p>
+<p>A label on a variable-count repeat with a positive minimum names its branch;
+labels inside the repeated unit still capture values.</p>
+<p>The indices are captured at parse time and stored in the compiled syntax.</p>
+</div>
+
+</div>
+
+<h2 id="rules-sharing-a-keyword"><a class="header" href="#rules-sharing-a-keyword">Rules Sharing a Keyword</a></h2>
+<p>Rhai stores one <a href="/book/engine/custom-syntax.html">custom syntax</a> parser per starting keyword.</p>
+<p>The generator combines distinguishable paths that start with the same keyword.</p>
+<div id="admonition-raw-rules" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-raw-rules-title">
+<div class="admonition-title">
+<div id="admonition-raw-rules-title">
+<p><code>$raw$</code> rules</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-raw-rules"></a>
+</div>
+
+<div>
+<p>Rules containing <code>$raw$</code> are an exception: their starting keywords cannot be
+shared with other rule.</p>
+</div>
+
+</div>
+
+<h3 id="grammar-1-1"><a class="header" href="#grammar-1-1">Grammar</a></h3>
+<pre><code class="language-ungram">Lookup = 'command' 'lookup' value:'$expr$'
+
+Remove = 'command' 'remove' name:'$ident$'
+</code></pre>
+<h3 id="implementation-1-2"><a class="header" href="#implementation-1-2">Implementation</a></h3>
+<p>Register both using the generated keyword function, with handlers in grammar
+order:</p>
+<pre><code class="language-rust">generated_syntax::register_command(&amp;mut engine, handle_lookup, handle_remove)?;</code></pre>
+<div id="admonition-info-1" class="admonition admonish-info small" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title-1">
+<p>Info</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-info-1"></a>
+</div>
+
+<div>
+<p><code>register_lookup</code> and <code>register_remove</code> are also available for registering
+the rules individually.</p>
+<p>However, calling both on the same <a href="/book/engine/hello-world.html"><code>Engine</code></a> replaces the earlier registration.</p>
+</div>
+
+</div>
+
+<h2 id="one-token-look-ahead"><a class="header" href="#one-token-look-ahead">One-Token Look-Ahead</a></h2>
+<div id="admonition-raw-rules-1" class="admonition admonish-info side wide" role="note" aria-labelledby="admonition-raw-rules-1-title">
+<div class="admonition-title">
+<div id="admonition-raw-rules-1-title">
+<p><code>$raw$</code> rules</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-raw-rules-1"></a>
+</div>
+
+<div>
+<p>For rules without <code>$raw$</code>, the generated parser uses one token of look-ahead.</p>
+<p><code>$raw$</code> rules instead use no look-ahead; see the <a href="#raw-rules">grammar restrictions</a>.</p>
+</div>
+
+</div>
+
+<p>Alternatives may share a prefix: the parser keeps both positions active until
+a later token distinguishes them.</p>
+<p>Therefore, the system supports distinguishable choices such as:</p>
+<pre><code class="language-ungram">Choose = 'choose' (name:'$ident$' | body:'$block$')
+
+Show = 'show' ('item' 'name' | 'item' 'age')
+</code></pre>
+<ul>
+<li>
+<p>A block starts with <code>{</code>; otherwise the first decision requests an identifier.</p>
+</li>
+<li>
+<p>The second rule shares the <code>item</code> prefix and decides between <code>name</code> and <code>age</code>
+after consuming it.</p>
+</li>
+</ul>
+<h3 id="rejected-examples"><a class="header" href="#rejected-examples">Rejected Examples</a></h3>
+<p>The following examples are rejected:</p>
+<pre><code class="language-ungram">Query = 'find' ('$ident$' | 'fixed')
+</code></pre>
+<ul>
+<li><code>fixed</code> can also be an identifier.</li>
+</ul>
+<pre><code class="language-ungram">Query = 'find' ('$expr$')?
+</code></pre>
+<ul>
+<li>the expression marker overlaps the end of the custom syntax.</li>
+</ul>
+<pre><code class="language-ungram">Query = 'find' ('.' '$ident$')?
+</code></pre>
+<ul>
+<li><code>.</code> could instead begin ordinary property access on the completed result.</li>
+</ul>
+<p>Postfixes and operators at a completed syntax boundary have similar restrictions.</p>
+<div id="admonition-conservative-validation" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-conservative-validation-title">
+<div class="admonition-title">
+<div id="admonition-conservative-validation-title">
+<p>Conservative validation</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-conservative-validation"></a>
+</div>
+
+<div>
+<p>The generator rejects decisions it cannot prove safe.
+Revise the grammar to reduce complexity instead.</p>
+</div>
+
+</div>
+
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="regeneration-and-project-layout"><a class="header" href="#regeneration-and-project-layout">Regeneration and Project Layout</a></h1>
+<p>Generated files each define their own capture types.</p>
+<p>Keep each generated grammar in a separate Rust module to avoid names duplication:</p>
+<pre><code class="language-rust">mod first_syntax {
+    include!("first.generated");
+}
+mod second_syntax {
+    include!("second.generated");
+}</code></pre>
+<p>Their types are distinct: a handler for one module takes that module’s
+<code>SyntaxCaptures</code>, not the other module’s type.</p>
+<p>Each generated file contains its own runtime, so modules generated by different
+versions of the tool can coexist without sharing a runtime dependency.</p>
+<p>A convenient project layout keeps each grammar, generated registration,
+and handwritten handlers together.</p>
+<p>Generated callback stubs import from <code>crate::&lt;module&gt;</code> using the supplied
+<code>--callbacks-module</code>; put the generated module where that import resolves,
+or adjust the write-once stub.</p>
+<h2 id="regenerate-and-check"><a class="header" href="#regenerate-and-check">Regenerate and Check</a></h2>
+<p>Check the grammar and generated registration into the application repository.</p>
+<p>When the grammar changes, rerun the generator with the same options.</p>
+<p>The registration file is updated; an existing callback file is never overwritten.</p>
+<p>Review the handler when captures or branches change.</p>
+<div id="admonition-important-recompile-after-changes" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-important-recompile-after-changes-title">
+<div class="admonition-title">
+<div id="admonition-important-recompile-after-changes-title">
+<p>Important: Recompile after changes</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-important-recompile-after-changes"></a>
+</div>
+
+<div>
+<p>Recompile scripts and rebuild any <a href="/book/grain/index.html">Rhai Grain</a> <a href="/book/grain/compiler-vm.html">bytecodes</a> using the generated syntax
+after changing the generator or grammar.</p>
+<p>A compiled <a href="/book/engine/compile.html"><code>AST</code></a> is not portable across grammar or generator version changes.</p>
+</div>
+
+</div>
+
+<p>Finalized captures and numeric branch choices are stored as readable records in
+a built-in string.</p>
+<p>This state survives <a href="/book/grain/index.html">Rhai Grain</a> <a href="/book/grain/compiler-vm.html">bytecodes</a> serialization.
+Evaluation reads these records without walking the grammar again.</p>
+<p>For example, <code>Compute = 'compute' value:'$expr$'</code> records:</p>
+<pre><code class="language-text">syntax 0 1 1 1 0
+input 0
+span value 0 1
+</code></pre>
+<ul>
+<li>The header gives the rule index and counts of expression inputs, values,
+captures, and branches. Capture spans use half-open value-index ranges.</li>
+<li>Branches use <code>branch label index</code>.</li>
+<li>Literal and raw values use byte-length-prefixed text so embedded newlines,
+<code>NUL</code> characters, and Unicode remain intact.</li>
+</ul>
+<div id="admonition-not-a-public-api" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-not-a-public-api-title">
+<div class="admonition-title">
+<div id="admonition-not-a-public-api-title">
+<p>Not a public API</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-not-a-public-api"></a>
+</div>
+
+<div>
+<p>This readable internal format is not a public API so it is subject to changes in the future.</p>
+</div>
+
+</div>
+
+<p>Use a pinned generator version and the same options in CI:</p>
+<pre><code class="language-sh">rhai-syntax-gen --grammar src/compute.ungram --output src/generated_syntax.generated --callbacks src/callbacks.rs --callbacks-module generated_syntax --check
+</code></pre>
+<p><code>--check</code> requires <code>--output</code>. It compares the registration file exactly and
+fails if it is missing or different. It checks a requested callback file only
+for existence, not for matching contents; it never updates either file.</p>
+<div id="admonition-do-not-reformat" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-do-not-reformat-title">
+<div class="admonition-title">
+<div id="admonition-do-not-reformat-title">
+<p>Do not reformat</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-do-not-reformat"></a>
+</div>
+
+<div>
+<p>Formatting the generated file, including automatic formatting of a <code>.rs</code>
+file, can make the check fail.</p>
+</div>
+
+</div>
+
+<div id="admonition-test-the-implementation" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-test-the-implementation-title">
+<div class="admonition-title">
+<div id="admonition-test-the-implementation-title">
+<p>Test the implementation</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-test-the-implementation"></a>
+</div>
+
+<div>
+<p>A freshness check does not test handler semantics.</p>
+<p>Add application tests for actual scripts, expression boundaries,
+captures, error paths, and side effects.</p>
+</div>
+
+</div>
+
+<h2 id="renamed-rhai-dependency"><a class="header" href="#renamed-rhai-dependency">Renamed Rhai Dependency</a></h2>
+<p>If Rhai is imported under a different Rust crate name, specify the same
+<code>--rhai-crate</code> option when generating, creating stubs, and checking:</p>
+<pre><code class="language-sh">rhai-syntax-gen --grammar src/compute.ungram --output src/generated_syntax.generated --rhai-crate renamed_rhai
+
+rhai-syntax-gen --grammar src/compute.ungram --output src/generated_syntax.generated --rhai-crate renamed_rhai --check
+</code></pre>
+<p>The option accepts one Rust identifier, including a raw identifier such as
+<code>r#type</code>; it does not accept a module path.</p>
+<h2 id="command-reference"><a class="header" href="#command-reference">Command Reference</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Option</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>--grammar &lt;file&gt;</code></td><td>Read the grammar. Required.</td></tr>
+<tr><td><code>--output &lt;file&gt;</code></td><td>Write registration; omit to print it to stdout.</td></tr>
+<tr><td><code>--callbacks &lt;file&gt;</code></td><td>Create handler stubs if the file does not exist.</td></tr>
+<tr><td><code>--callbacks-module &lt;name&gt;</code></td><td>Module used by stub imports; defaults to <code>generated_syntax</code>.</td></tr>
+<tr><td><code>--rhai-crate &lt;name&gt;</code></td><td>Rust crate identifier for Rhai; defaults to <code>rhai</code>.</td></tr>
+<tr><td><code>--check</code></td><td>Check registration freshness and requested callback-file existence. Requires <code>--output</code>.</td></tr>
+<tr><td><code>--help</code>, <code>-h</code></td><td>Show CLI help.</td></tr>
+</tbody>
+</table>
+</div>
+<p>For the complete example, see <a href="#getting-started-1">Getting Started</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="debugging-interface"><a class="header" href="#debugging-interface">Debugging Interface</a></h1>
 <p>For systems open to external user-created scripts, it is usually desirable to provide a <em>debugging</em>
@@ -21257,7 +22328,7 @@ continued behavior of the debugger.</p>
 </tbody>
 </table>
 </div>
-<h2 id="example-20"><a class="header" href="#example-20">Example</a></h2>
+<h2 id="example-21"><a class="header" href="#example-21">Example</a></h2>
 <pre><code class="language-rust">engine.register_debugger(
     |engine, mut debugger| {
         // Say, use an object map for the debugger state
@@ -21356,7 +22427,7 @@ the following variants.</p>
 </tbody>
 </table>
 </div>
-<h2 id="example-21"><a class="header" href="#example-21">Example</a></h2>
+<h2 id="example-22"><a class="header" href="#example-22">Example</a></h2>
 <pre><code class="language-rust">use rhai::debugger::*;
 
 let debugger = &amp;mut context.global_runtime_state_mut().debugger_mut();
@@ -21384,7 +22455,7 @@ debugger interface can connect to the application’s running instance at runtim
 those scripts as they run.</p>
 <p>Such connections may take the form of any communication channel, for example a TCP/IP connection, a
 named pipe, or an MPSC channel.</p>
-<h2 id="example-22"><a class="header" href="#example-22">Example</a></h2>
+<h2 id="example-23"><a class="header" href="#example-23">Example</a></h2>
 <h3 id="server-side"><a class="header" href="#server-side">Server side</a></h3>
 <p>The following example assumes bi-direction, blocking messaging channels, such as a WebSocket
 connection, with a server that accepts connections and creates those channels.</p>
@@ -22433,7 +23504,7 @@ hot-loadable.</p>
 
 </div>
 
-<h2 id="implementation-1"><a class="header" href="#implementation-1">Implementation</a></h2>
+<h2 id="implementation-5"><a class="header" href="#implementation-5">Implementation</a></h2>
 <p>There are two broad ways for Rhai to control an external system, both of which involve wrapping the
 system in a shared, interior-mutated object.</p>
 <p>This is one way which does not involve exposing the data structures of the external system,
@@ -22576,7 +23647,7 @@ To perform external actions via an API, the command object type must be wrapped 
 
 </div>
 
-<h2 id="implementation-2"><a class="header" href="#implementation-2">Implementation</a></h2>
+<h2 id="implementation-6"><a class="header" href="#implementation-6">Implementation</a></h2>
 <p>There are two broad ways for Rhai to control an external system, both of which involve wrapping the
 system in a shared, interior-mutated object.</p>
 <p>This is the other way which involves directly exposing the data structures of the external system as
@@ -22804,7 +23875,7 @@ configuration object via an API, it must be wrapped in a <code>RefCell</code> (o
 
 </div>
 
-<h2 id="implementation-3"><a class="header" href="#implementation-3">Implementation</a></h2>
+<h2 id="implementation-7"><a class="header" href="#implementation-7">Implementation</a></h2>
 <h3 id="configuration-type"><a class="header" href="#configuration-type">Configuration type</a></h3>
 <pre><code class="language-rust">#[derive(Debug, Clone, Default)]
 struct Config {
@@ -22999,7 +24070,7 @@ organization, but also cater for country- or region-specific rules, practices an
 
 </div>
 
-<h2 id="examples-18"><a class="header" href="#examples-18">Examples</a></h2>
+<h2 id="examples-19"><a class="header" href="#examples-19">Examples</a></h2>
 <p>Assume the following four scripts, one for each layer:</p>
 <pre><code class="language-rust">┌────────────────┐
 │ corporate.rhai │
@@ -23139,7 +24210,7 @@ to be active.</p>
 
 </div>
 
-<h2 id="implementation-4"><a class="header" href="#implementation-4">Implementation</a></h2>
+<h2 id="implementation-8"><a class="header" href="#implementation-8">Implementation</a></h2>
 <h3 id="embed-scripting-engine-and-script-into-system"><a class="header" href="#embed-scripting-engine-and-script-into-system">Embed scripting engine and script into system</a></h3>
 <p>Say, a system has a Rhai <a href="/book/engine/hello-world.html"><code>Engine</code></a> plus a compiled script (in <a href="/book/engine/compile.html"><code>AST</code></a> form), with the <a href="/book/engine/compile.html"><code>AST</code></a> kept
 with interior mutability…</p>
@@ -23578,7 +24649,7 @@ holds a <a href="/book/language/fn-ptr.html">function pointer</a> can be called 
 object of the method call.</p>
 <p>It is also possible to create <a href="/book/language/fn-ptr.html">function pointers</a> that bind to native Rust functions/closures so
 that those are called when the <a href="/book/language/fn-ptr.html">function pointers</a> are called.</p>
-<h2 id="implementation-5"><a class="header" href="#implementation-5">Implementation</a></h2>
+<h2 id="implementation-9"><a class="header" href="#implementation-9">Implementation</a></h2>
 <p>A <a href="/book/language/fn-ptr.html">function pointer</a> can be created that binds to a specific Rust function or closure.</p>
 <p>(See <a href="/book/language/fn-ptr.html#bind-to-a-native-rust-function">here</a> for details on using
 <code>FnPtr::from_fn</code> and <code>FnPtr::from_dyn_fn</code>).</p>
@@ -23678,7 +24749,7 @@ let result = obj.awesome(42);   // calls 'my_awesome_fn' with '42' as argument</
 
 </div>
 
-<h2 id="implementation-6"><a class="header" href="#implementation-6">Implementation</a></h2>
+<h2 id="implementation-10"><a class="header" href="#implementation-10">Implementation</a></h2>
 <pre><code class="language-rust">let mut engine = Engine::new();
 
 // Create shared data provider.
@@ -23773,7 +24844,7 @@ Otherwise, it would be just as simple to pass the constants into a custom <a hre
 
 </div>
 
-<h2 id="example-23"><a class="header" href="#example-23">Example</a></h2>
+<h2 id="example-24"><a class="header" href="#example-24">Example</a></h2>
 <p>Assume that the following Rhai script needs to work (but it doesn’t).</p>
 <pre><code class="language-rust">// These are constants
 
@@ -23807,7 +24878,7 @@ engine.set_optimization_level(OptimizationLevel::None);
 
 let ast = engine.compile("...")?;</code></pre>
 <h2 id="step-2--extract-constants"><a class="header" href="#step-2--extract-constants">Step 2 – Extract Constants</a></h2>
-<p>Use <a href="https://docs.rs/rhai/1.27.0/rhai/struct.AST.html#method.iter_literal_variables"><code>AST::iter_literal_variables</code></a>
+<p>Use <a href="https://docs.rs/rhai/1.28.0/rhai/struct.AST.html#method.iter_literal_variables"><code>AST::iter_literal_variables</code></a>
 to extract top-level <a href="/book/language/constants.html">constants</a> from the <a href="/book/engine/compile.html"><code>AST</code></a>.</p>
 <pre><code class="language-rust">let mut scope = Scope::new();
 
@@ -24542,7 +25613,7 @@ more expensive. A <a href="/book/engine/raw.html">raw <code>Engine</code></a> is
 <p>Register the <a href="/book/rust/packages/create.html">custom package</a> with the <a href="/book/engine/raw.html">raw <code>Engine</code></a> via <code>Package::register_into_engine</code>.</p>
 </li>
 </ul>
-<h2 id="examples-19"><a class="header" href="#examples-19">Examples</a></h2>
+<h2 id="examples-20"><a class="header" href="#examples-20">Examples</a></h2>
 <pre><code class="language-rust">use rhai::def_package;
 use rhai::packages::{Package, StandardPackage};
 use rhai::FuncRegistration;
@@ -24622,7 +25693,7 @@ messages to/from an <a href="/book/engine/hello-world.html"><code>Engine</code><
 
 </div>
 
-<h2 id="example-24"><a class="header" href="#example-24">Example</a></h2>
+<h2 id="example-25"><a class="header" href="#example-25">Example</a></h2>
 <pre><code class="language-rust">use rhai::{Engine};
 
 fn main() {
@@ -24775,14 +25846,14 @@ arguments, packaged as a message, to another Rust thread that will perform the a
 
 </div>
 
-<h2 id="implementation-7"><a class="header" href="#implementation-7">Implementation</a></h2>
-<div id="admonition-see-also-12" class="admonition admonish-info side" role="note" aria-labelledby="admonition-see-also-title">
+<h2 id="implementation-11"><a class="header" href="#implementation-11">Implementation</a></h2>
+<div id="admonition-see-also-14" class="admonition admonish-info side" role="note" aria-labelledby="admonition-see-also-title">
 <div class="admonition-title">
-<div id="admonition-see-also-title-12">
+<div id="admonition-see-also-title-14">
 <p>See also</p>
 </div>
 
-<a class="admonition-anchor-link" href="#admonition-see-also-12"></a>
+<a class="admonition-anchor-link" href="#admonition-see-also-14"></a>
 </div>
 
 <div>
@@ -24924,7 +25995,7 @@ nor does it ever live outside of the reference’s scope!</p>
 
 </div>
 
-<h2 id="example-25"><a class="header" href="#example-25">Example</a></h2>
+<h2 id="example-26"><a class="header" href="#example-26">Example</a></h2>
 <pre><code class="language-rust">/// Newtype wrapping a reference (pointer) cast into 'usize'
 /// together with a unique ID for protection.
 #[derive(Debug, Eq, PartialEq, Clone, Hash)]
@@ -25021,7 +26092,7 @@ appropriate scope where the wrapped reference may no longer be valid.</p>
 potentially be persistent (e.g. within an <a href="/book/language/object-maps.html">object map</a>).</p>
 <h4 id="safety-check-via-unique-id"><a class="header" href="#safety-check-via-unique-id">Safety check via unique ID</a></h4>
 <p>One solution, as illustrated in the example, is to always tag each handle instance together with
-a unique random ID. That same ID can then be set into the <a href="/book/engine/hello-world.html"><code>Engine</code></a> (via <a href="https://docs.rs/rhai/1.27.0/rhai/struct.Engine.html#method.set_default_tag"><code>Engine::set_default_tag</code></a>)
+a unique random ID. That same ID can then be set into the <a href="/book/engine/hello-world.html"><code>Engine</code></a> (via <a href="https://docs.rs/rhai/1.28.0/rhai/struct.Engine.html#method.set_default_tag"><code>Engine::set_default_tag</code></a>)
 before running scripts.</p>
 <p>Before executing any API function, first check whether the handle’s ID matches that of the current <a href="/book/engine/hello-world.html"><code>Engine</code></a>
 (via <a href="/book/rust/context.html"><code>NativeCallContext::tag</code></a>). If they differ, the handle is stale and should never be used;
@@ -25118,13 +26189,13 @@ an <a href="/book/engine/hello-world.html"><code>Engine</code></a>).</p>
 <h2 id="set-at-compile-time"><a class="header" href="#set-at-compile-time">Set at Compile Time</a></h2>
 <p>The hashing seed can also be provided, at <em>compile time</em>, via the environment variable
 <code>RHAI_AHASH_SEED</code>, with four <code>u64</code> numbers that must be specified in Rust array literal format.</p>
-<div id="admonition-warning-10" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-warning-title">
+<div id="admonition-warning-11" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-warning-title">
 <div class="admonition-title">
-<div id="admonition-warning-title-10">
+<div id="admonition-warning-title-11">
 <p>Warning</p>
 </div>
 
-<a class="admonition-anchor-link" href="#admonition-warning-10"></a>
+<a class="admonition-anchor-link" href="#admonition-warning-11"></a>
 </div>
 
 <div>
@@ -25309,7 +26380,7 @@ one single source file.</p>
 
 </div>
 
-<h2 id="implementation-8"><a class="header" href="#implementation-8">Implementation</a></h2>
+<h2 id="implementation-12"><a class="header" href="#implementation-12">Implementation</a></h2>
 <h3 id="copy-necessary-tool-source-files"><a class="header" href="#copy-necessary-tool-source-files">Copy necessary tool source files</a></h3>
 <p>Each <a href="/book/start/bin.html">bin tool</a> is a single source file.</p>
 <p>Download the necessary one(s) into the project’s <code>bin</code> or <code>example</code> subdirectory.</p>
@@ -25325,7 +26396,7 @@ one single source file.</p>
 </tbody>
 </table>
 </div>
-<h4 id="example-26"><a class="header" href="#example-26">Example</a></h4>
+<h4 id="example-27"><a class="header" href="#example-27">Example</a></h4>
 <pre><code class="language-sh">rhai-run.rs -&gt; /path/to/my_project/examples/test.rs
 rhai-repl.rs -&gt; /path/to/my_project/examples/repl.rs
 rhai-dbg.rs -&gt; /path/to/my_project/examples/db.rs
@@ -25391,7 +26462,7 @@ let mut engine = create_scripting_engine(my_config);</code></pre>
 <h3 id="make-sure-that-rhai-has-the-appropriate-features"><a class="header" href="#make-sure-that-rhai-has-the-appropriate-features">Make sure that Rhai has the appropriate feature(s)</a></h3>
 <p>In the project’s <code>Cargo.toml</code>, specify the Rhai dependency with <code>bin-features</code>.</p>
 <pre><code class="language-toml">[dependencies]
-rhai = { version = "1.27.0", features = ["bin-features"] }
+rhai = { version = "1.28.0", features = ["bin-features"] }
 </code></pre>
 <h3 id="rebuild"><a class="header" href="#rebuild">Rebuild</a></h3>
 <p>Rebuild the project, which should automatically build all the customized tools.</p>
@@ -25457,7 +26528,7 @@ a different <a href="/book/start/features.html">features</a> set, by their <em>s
 </ul>
 <p>Use the following configuration in <code>Cargo.toml</code> to pull in multiple copies of Rhai within the same project:</p>
 <pre><code class="language-toml">[dependencies]
-rhai = { version = "1.27.0", features = [ "no_float" ] }
+rhai = { version = "1.28.0", features = [ "no_float" ] }
 rhai_github = { git = "https://github.com/rhaiscript/rhai", features = [ "unchecked" ] }
 rhai_my_github = { git = "https://github.com/my_github/rhai", branch = "variation1", features = [ "serde", "no_closure" ] }
 rhai_local = { path = "../rhai_copy" }
@@ -25581,7 +26652,7 @@ so script runs are predictable.</p>
 
 </div>
 
-<h2 id="examples-20"><a class="header" href="#examples-20">Examples</a></h2>
+<h2 id="examples-21"><a class="header" href="#examples-21">Examples</a></h2>
 <p>Compile a script into <a href="/book/engine/compile.html"><code>AST</code></a>, then further transpile it into <a href="https://en.wikipedia.org/wiki/Bytecode">bytecodes</a> using
 <code>rhai::grain::Compiler</code>.</p>
 <p>The <a href="https://en.wikipedia.org/wiki/Bytecode">bytecodes</a> can be executed using <code>rhai::grain::Vm</code>.</p>
@@ -25652,7 +26723,7 @@ access to the Rhai parser or the source file.</p>
 into whatever storage (e.g. a file) as a dense byte stream.</p>
 <p>The <a href="/book/grain/compiler-vm.html">bytecodes</a>, when loaded, can be consumed by another <code>Vm</code> and can run with a fresh
 <a href="/book/engine/hello-world.html"><code>Engine</code></a> instance.</p>
-<h2 id="example-27"><a class="header" href="#example-27">Example</a></h2>
+<h2 id="example-28"><a class="header" href="#example-28">Example</a></h2>
 <h3 id="transpile-to-bytecodes"><a class="header" href="#transpile-to-bytecodes">Transpile to bytecodes</a></h3>
 <pre><code class="language-rust">use rhai::grain::{Compiler, Program, Vm};
 
@@ -25825,7 +26896,7 @@ comparing the capabilities it requires against the capabilities supported by the
 <p>any required capability that the host does not support.</p>
 </li>
 </ol>
-<h3 id="example-28"><a class="header" href="#example-28">Example</a></h3>
+<h3 id="example-29"><a class="header" href="#example-29">Example</a></h3>
 <ul>
 <li>
 <p>If the <a href="/book/grain/compiler-vm.html">bytecodes</a> was transpiled on a Rhai instance with a 64-bit integer build, but is being loaded
@@ -25891,8 +26962,24 @@ by the <a href="/book/grain/compiler-vm.html">bytecodes</a>.</p>
 <p>A Rhai Grain <a href="/book/grain/compiler-vm.html">bytecodes</a> program becomes a special case when it creates or receives a
 <a href="/book/language/fn-ptr.html">function pointer</a> that a native Rust function later calls.</p>
 <h2 id="vmeval_with_callbacks"><a class="header" href="#vmeval_with_callbacks"><code>Vm::eval_with_callbacks</code></a></h2>
+<div id="admonition-tip-lazy-callbacks" class="admonition admonish-tip side wide" role="note" aria-labelledby="admonition-tip-lazy-callbacks-title">
+<div class="admonition-title">
+<div id="admonition-tip-lazy-callbacks-title">
+<p>Tip: Lazy callbacks</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-tip-lazy-callbacks"></a>
+</div>
+
+<div>
+<p>Use <code>Vm::eval_with_lazy_callbacks</code> to make callback <a href="/book/language/functions.html">functions</a> lazy-loaded.
+Useful if there are a large number of <a href="/book/language/functions.html">functions</a>.</p>
+</div>
+
+</div>
+
 <p>This is the purpose of <code>Vm::eval_with_callbacks</code>: it registers a native <em>wrapper</em> for each
-transpiled function for the duration of the run, so a script that creates a <a href="/book/language/fn-closure.html">closure</a> and then
+transpiled <a href="/book/language/functions.html">function</a> for the duration of the run, so a script that creates a <a href="/book/language/fn-closure.html">closure</a> and then
 hands it to a host callback can still be resolved by Rhai.</p>
 <p>This is necessary when the script does something like:</p>
 <pre><code class="language-rhai">let values = [1, 2, 3];     // an array
@@ -26000,7 +27087,7 @@ assert_eq!(sites[0].unwrap().line, 1);</code></pre>
 <tr><td><code>Program::write_stripped</code></td><td>remove diagnostics from the Rhai Grain <a href="/book/grain/compiler-vm.html">bytecodes</a>.</td></tr>
 <tr><td><code>Program::residual_count</code> | <code>Program::first_unsupported</code></td><td>report features not yet supported.</td></tr>
 <tr><td><code>Vm::eval</code> | <code>Vm::eval_with_scope</code></td><td>run a script transpiled into Rhai Grain <a href="/book/grain/compiler-vm.html">bytecodes</a>.</td></tr>
-<tr><td><code>Vm::eval_with_callback</code></td><td>run a script transpiled into Rhai Grain <a href="/book/grain/compiler-vm.html">bytecodes</a> with <em>wrappers</em> for script-defined <a href="/book/language/functions.html">functions</a>.</td></tr>
+<tr><td><code>Vm::eval_with_callback</code> | <code>Vm::eval_with_lazy_callbacks</code></td><td>run a script transpiled into Rhai Grain <a href="/book/grain/compiler-vm.html">bytecodes</a> with <em>wrappers</em> for script-defined <a href="/book/language/functions.html">functions</a>.</td></tr>
 <tr><td><code>Vm::fault_trace</code></td><td>retrieve the trace after an error.</td></tr>
 <tr><td><code>Sidecar::resolve</code></td><td>map fault traces back to source locations.</td></tr>
 </tbody>
@@ -26189,7 +27276,7 @@ This is consistent with popular comment block styles for C-like languages.</p>
 
 <h1 id="module-documentation-1"><a class="header" href="#module-documentation-1">Module Documentation</a></h1>
 <p>Comment lines starting with <code>//!</code> make up the <em>module documentation</em>.</p>
-<p>They are used to document the containing <a href="#modules-2">module</a> –
+<p>They are used to document the containing <a href="#modules-3">module</a> –
 or for a Rhai script file, to document the file itself.</p>
 <pre><code class="language-rust">//! Documentation for this script file.
 //! This script is used to calculate something and display the result.
@@ -26388,7 +27475,7 @@ switch type_of(x) {
 
 </div>
 
-<h2 id="examples-21"><a class="header" href="#examples-21">Examples</a></h2>
+<h2 id="examples-22"><a class="header" href="#examples-22">Examples</a></h2>
 <pre><code class="language-rust">let x = 42;
 
 x.tag == 0;             // tag defaults to zero
@@ -26671,7 +27758,7 @@ number = -5 - +5;
 </tbody>
 </table>
 </div>
-<h2 id="examples-22"><a class="header" href="#examples-22">Examples</a></h2>
+<h2 id="examples-23"><a class="header" href="#examples-23">Examples</a></h2>
 <pre><code class="language-rust">let x = (1 + 2) * (6 - 4) / 2;  // arithmetic, with parentheses
 
 let reminder = 42 % 10;         // modulo
@@ -27152,7 +28239,7 @@ system integer type (usually −64).</p>
 </tbody>
 </table>
 </div>
-<h2 id="example-29"><a class="header" href="#example-29">Example</a></h2>
+<h2 id="example-30"><a class="header" href="#example-30">Example</a></h2>
 <pre><code class="language-js no_run">// Assume the following bits fields in a single 16-bit word:
 // ┌─────────┬────────────┬──────┬─────────┐
 // │  15-12  │    11-4    │  3   │   2-0   │
@@ -27439,7 +28526,7 @@ bytes) can also be slow.</p>
 </blockquote>
 <p>Sub-string <a href="#ranges-1">ranges</a> always start from zero counting towards the end of the string.
 Negative <a href="#ranges-1">ranges</a> are not supported.</p>
-<h2 id="examples-23"><a class="header" href="#examples-23">Examples</a></h2>
+<h2 id="examples-24"><a class="header" href="#examples-24">Examples</a></h2>
 <pre><code class="language-js">let name = "Bob";
 let middle_initial = 'C';
 let last = "Davis";
@@ -27665,7 +28752,7 @@ to be able to directly manipulate UTF-8 encoded text.</p>
 </tbody>
 </table>
 </div>
-<h2 id="examples-24"><a class="header" href="#examples-24">Examples</a></h2>
+<h2 id="examples-25"><a class="header" href="#examples-25">Examples</a></h2>
 <pre><code class="language-rust">let full_name == " Bob C. Davis ";
 full_name.len == 14;
 
@@ -27950,7 +29037,7 @@ added or removed.</p>
 </tbody>
 </table>
 </div>
-<h2 id="examples-25"><a class="header" href="#examples-25">Examples</a></h2>
+<h2 id="examples-26"><a class="header" href="#examples-26">Examples</a></h2>
 <pre><code class="language-rust">let y = [2, 3];             // y == [2, 3]
 
 let y = [2, 3,];            // y == [2, 3]
@@ -28646,7 +29733,7 @@ let x = map.bar ?? 42;      // x == 42</code></pre>
 </tbody>
 </table>
 </div>
-<h2 id="examples-26"><a class="header" href="#examples-26">Examples</a></h2>
+<h2 id="examples-27"><a class="header" href="#examples-27">Examples</a></h2>
 <pre><code class="language-rust">let y = #{              // object map literal with 3 properties
     a: 1,
     bar: "hello",
@@ -28780,7 +29867,7 @@ obj.data == 42;                              // 'obj.data' is not changed</code>
 </tbody>
 </table>
 </div>
-<h2 id="examples-27"><a class="header" href="#examples-27">Examples</a></h2>
+<h2 id="examples-28"><a class="header" href="#examples-28">Examples</a></h2>
 <pre><code class="language-rust">let now = timestamp();
 
 // Do some lengthy operation...
@@ -28807,8 +29894,8 @@ if now.elapsed &gt; 30.0 {
 <tr><td><a href="#functions-2"><code>fn</code></a>, <a href="#export-variables-functions-and-sub-modules-from-a-script-1"><code>private</code></a>, <code>is_def_fn</code>, <code>this</code></td><td><code>public</code>, <code>protected</code>, <code>new</code></td><td><a href="#functions-2">functions</a></td></tr>
 <tr><td><a href="#return-value-12"><code>return</code></a></td><td></td><td>return values</td></tr>
 <tr><td><a href="#throw-exception-on-error-1"><code>throw</code></a>, <a href="#catch-exceptions-1"><code>try</code></a>, <a href="#catch-exceptions-1"><code>catch</code></a></td><td></td><td><a href="#catch-exceptions-1">throw/catch</a> exceptions</td></tr>
-<tr><td><a href="#import-a-module-1"><code>import</code></a>, <a href="#export-variables-functions-and-sub-modules-from-a-script-1"><code>export</code></a>, <code>as</code></td><td><code>use</code>, <code>with</code>, <code>module</code>, <code>package</code>, <code>super</code></td><td><a href="#modules-2">modules</a></td></tr>
-<tr><td><a href="ref/global.html"><code>global</code></a></td><td></td><td>automatic global <a href="#modules-2">module</a></td></tr>
+<tr><td><a href="#import-a-module-1"><code>import</code></a>, <a href="#export-variables-functions-and-sub-modules-from-a-script-1"><code>export</code></a>, <code>as</code></td><td><code>use</code>, <code>with</code>, <code>module</code>, <code>package</code>, <code>super</code></td><td><a href="#modules-3">modules</a></td></tr>
+<tr><td><a href="ref/global.html"><code>global</code></a></td><td></td><td>automatic global <a href="#modules-3">module</a></td></tr>
 <tr><td><a href="#function-pointers-1"><code>Fn</code></a>, <code>call</code>, <a href="ref/fn-curry.html"><code>curry</code></a></td><td></td><td><a href="#function-pointers-1">function pointers</a></td></tr>
 <tr><td></td><td><code>spawn</code>, <code>thread</code>, <code>go</code>, <code>sync</code>, <code>async</code>, <code>await</code>, <code>yield</code></td><td>threading/async</td></tr>
 <tr><td><a href="#type_of-1"><code>type_of</code></a>, <a href="#print-and-debug-1"><code>print</code></a>, <a href="#print-and-debug-1"><code>debug</code></a>, <a href="#eval-function-1"><code>eval</code></a>, <code>is_def_var</code></td><td></td><td>special functions</td></tr>
@@ -28816,13 +29903,13 @@ if now.elapsed &gt; 30.0 {
 </tbody>
 </table>
 </div>
-<div id="admonition-warning-11" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-warning-title">
+<div id="admonition-warning-12" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-warning-title">
 <div class="admonition-title">
-<div id="admonition-warning-title-11">
+<div id="admonition-warning-title-12">
 <p>Warning</p>
 </div>
 
-<a class="admonition-anchor-link" href="#admonition-warning-11"></a>
+<a class="admonition-anchor-link" href="#admonition-warning-12"></a>
 </div>
 
 <div>
@@ -28864,7 +29951,7 @@ if foo { a = 42 }
 <h3 id="closed-scope-1"><a class="header" href="#closed-scope-1">Closed scope</a></h3>
 <p>A statements block forms a <em>closed</em> scope.</p>
 <p>Any <a href="ref/variable.html">variable</a> and/or <a href="ref/constant.html">constant</a> defined within the block are removed
-outside the block, so are <a href="#modules-2">modules</a> <a href="#import-a-module-1">imported</a> within the block.</p>
+outside the block, so are <a href="#modules-3">modules</a> <a href="#import-a-module-1">imported</a> within the block.</p>
 <pre><code class="language-rust">let x = 42;
 let y = 18;
 
@@ -29136,9 +30223,9 @@ but as a convention are often named with all-capital letters.</p>
 
 <h2 id="automatic-global-module-2"><a class="header" href="#automatic-global-module-2">Automatic Global Module</a></h2>
 <p>When a <a href="#constants-1">constant</a> is declared at global scope, it is added to a special
-<a href="#modules-2">module</a> called <code>global</code>.</p>
+<a href="#modules-3">module</a> called <code>global</code>.</p>
 <p><a href="#functions-2">Functions</a> can access those <a href="#constants-1">constants</a> via the special <code>global</code>
-<a href="#modules-2">module</a>.</p>
+<a href="#modules-3">module</a>.</p>
 <pre><code class="language-rust">const CONSTANT = 42;        // this constant is automatically added to 'global'
 
 {
@@ -29523,7 +30610,7 @@ array.contains(42);     // &lt;- the above is equivalent to this
 </tbody>
 </table>
 </div>
-<h3 id="examples-28"><a class="header" href="#examples-28">Examples</a></h3>
+<h3 id="examples-29"><a class="header" href="#examples-29">Examples</a></h3>
 <pre><code class="language-rust">let array = [1, "abc", 42, ()];
 
 42 in array == true;                // check array for item
@@ -30404,7 +31491,7 @@ catch
 <tr><td>Arithmetic error</td><td style="text-align: center"><a href="#object-maps-1">object map</a></td></tr>
 <tr><td><a href="#variables-1">Variable</a> not found</td><td style="text-align: center"><a href="#object-maps-1">object map</a></td></tr>
 <tr><td><a href="#functions-2">Function</a> not found</td><td style="text-align: center"><a href="#object-maps-1">object map</a></td></tr>
-<tr><td><a href="#modules-2">Module</a> not found</td><td style="text-align: center"><a href="#object-maps-1">object map</a></td></tr>
+<tr><td><a href="#modules-3">Module</a> not found</td><td style="text-align: center"><a href="#object-maps-1">object map</a></td></tr>
 <tr><td>Unbound <code>this</code></td><td style="text-align: center"><a href="#object-maps-1">object map</a></td></tr>
 <tr><td>Data type mismatch</td><td style="text-align: center"><a href="#object-maps-1">object map</a></td></tr>
 <tr><td>Assignment to a calculated/<a href="#constants-1">constant</a> value</td><td style="text-align: center"><a href="#object-maps-1">object map</a></td></tr>
@@ -30540,7 +31627,7 @@ fn foo() {
 fn bar(x) {
     foo(x)          // ok! function 'foo' can be called
 }</code></pre>
-<p>In addition, <a href="#modules-2">modules</a> <a href="#import-a-module-1">imported</a> at global level can be accessed.</p>
+<p>In addition, <a href="#modules-3">modules</a> <a href="#import-a-module-1">imported</a> at global level can be accessed.</p>
 <pre><code class="language-js">import "hello" as hey;
 import "world" as woo;
 
@@ -30558,9 +31645,9 @@ fn foo(x) {
 </code></pre>
 <h2 id="automatic-global-module-3"><a class="header" href="#automatic-global-module-3">Automatic Global Module</a></h2>
 <p>When a <a href="#constants-1">constant</a> is declared at global scope, it is added to a special
-<a href="#modules-2">module</a> called <a href="ref/global.html"><code>global</code></a>.</p>
+<a href="#modules-3">module</a> called <a href="ref/global.html"><code>global</code></a>.</p>
 <p>Functions can access those <a href="#constants-1">constants</a> via the special <a href="ref/global.html"><code>global</code></a>
-<a href="#modules-2">module</a>.</p>
+<a href="#modules-3">module</a>.</p>
 <pre><code class="language-rust">const CONSTANT = 42;        // this constant is automatically added to 'global'
 
 let hello = 1;              // variables are not added to 'global'
@@ -30736,7 +31823,7 @@ when the object pointed to by <code>this</code> is of a certain type:</p>
 
 </div>
 
-<h3 id="examples-29"><a class="header" href="#examples-29">Examples</a></h3>
+<h3 id="examples-30"><a class="header" href="#examples-30">Examples</a></h3>
 <pre><code class="language-js">/// This 'do_update' can only be called on objects of type 'MyType' in method style
 fn MyType.do_update(x, y) {
     this.update(x * y);
@@ -30784,7 +31871,7 @@ is_def_fn("int", "do_update", 2) == true;
 <h2 id="bind-to-this-for-module-functions-1"><a class="header" href="#bind-to-this-for-module-functions-1">Bind to <code>this</code> for Module Functions</a></h2>
 <h3 id="the-problem-1-1"><a class="header" href="#the-problem-1-1">The Problem</a></h3>
 <p>The <em>method-call</em> syntax is not possible for <a href="#functions-2">functions</a> <a href="#import-a-module-1">imported</a>
-from <a href="#modules-2">modules</a>.</p>
+from <a href="#modules-3">modules</a>.</p>
 <pre><code class="language-js">import "my_module" as foo;
 
 let x = 42;
@@ -30792,7 +31879,7 @@ let x = 42;
 x.foo::change_value(1);     // &lt;- syntax error
 </code></pre>
 <h3 id="the-solution-1-1"><a class="header" href="#the-solution-1-1">The Solution</a></h3>
-<p>In order to call a <a href="#modules-2">module</a> <a href="#functions-2">function</a> as a method, it must be
+<p>In order to call a <a href="#modules-3">module</a> <a href="#functions-2">function</a> as a method, it must be
 defined with a restriction on the type of object pointed to by <code>this</code>:</p>
 <pre><code class="language-js">┌────────────────┐
 │ my_module.rhai │
@@ -30905,7 +31992,7 @@ array.filter(|n| n % 2 == 0);   // &lt;- ... or this</code></pre>
 </tbody>
 </table>
 </div>
-<h2 id="examples-30"><a class="header" href="#examples-30">Examples</a></h2>
+<h2 id="examples-31"><a class="header" href="#examples-31">Examples</a></h2>
 <pre><code class="language-rust">fn foo(x) { 41 + x }
 
 let func = Fn("foo");       // use the 'Fn' function to create a function pointer
@@ -30965,7 +32052,7 @@ succeed.</p>
 
 <div>
 <p>Because of their dynamic nature, function pointers cannot refer to functions in
-<a href="#import-a-module-1"><code>import</code></a>-ed <a href="#modules-2">modules</a>.</p>
+<a href="#import-a-module-1"><code>import</code></a>-ed <a href="#modules-3">modules</a>.</p>
 <p>They can only refer to <a href="#functions-2">functions</a> defined globally within the script
 or a built-in function.</p>
 <pre><code class="language-js">import "foo" as f;          // assume there is 'f::do_work()'
@@ -31312,7 +32399,7 @@ in scope.</p>
 <tr><th>Field</th><th style="text-align: center">Type</th><th style="text-align: center">Optional?</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>namespace</code></td><td style="text-align: center"><a href="#strings-and-characters-1">string</a></td><td style="text-align: center"><strong>yes</strong></td><td>the module <em>namespace</em> if the <a href="#functions-2">function</a> is defined within a <a href="#modules-2">module</a></td></tr>
+<tr><td><code>namespace</code></td><td style="text-align: center"><a href="#strings-and-characters-1">string</a></td><td style="text-align: center"><strong>yes</strong></td><td>the module <em>namespace</em> if the <a href="#functions-2">function</a> is defined within a <a href="#modules-3">module</a></td></tr>
 <tr><td><code>access</code></td><td style="text-align: center"><a href="#strings-and-characters-1">string</a></td><td style="text-align: center">no</td><td><code>"public"</code> if the function is public,<br /><code>"private"</code> if it is <a href="#export-variables-functions-and-sub-modules-from-a-script-1">private</a></td></tr>
 <tr><td><code>name</code></td><td style="text-align: center"><a href="#strings-and-characters-1">string</a></td><td style="text-align: center">no</td><td><a href="#functions-2">function</a> name</td></tr>
 <tr><td><code>params</code></td><td style="text-align: center"><a href="#arrays-1">array</a> of <a href="#strings-and-characters-1">strings</a></td><td style="text-align: center">no</td><td>parameter names</td></tr>
@@ -31336,7 +32423,7 @@ print(`hello${x}`);     // prints "hello42" to stdout
 debug("world!");        // prints "world!" to stdout using debug formatting
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="modules-2"><a class="header" href="#modules-2">Modules</a></h1>
+<h1 id="modules-3"><a class="header" href="#modules-3">Modules</a></h1>
 <p>Rhai allows organizing code into <em>modules</em>.</p>
 <p>A module holds a collection of <a href="#functions-2">functions</a>, <a href="#constants-1">constants</a> and sub-modules.</p>
 <p>It may encapsulates a Rhai script together with the <a href="#functions-2">functions</a> and
@@ -31345,19 +32432,19 @@ debug("world!");        // prints "world!" to stdout using debug formatting
 <a href="#constants-1">constants</a> exported as if they were defined inside the same script.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="export-variables-functions-and-sub-modules-from-a-script-1"><a class="header" href="#export-variables-functions-and-sub-modules-from-a-script-1">Export Variables, Functions and Sub-Modules From a Script</a></h1>
-<p>The easiest way to expose a collection of <a href="#functions-2">functions</a> as a self-contained <a href="#modules-2">module</a>
+<p>The easiest way to expose a collection of <a href="#functions-2">functions</a> as a self-contained <a href="#modules-3">module</a>
 is to do it via a Rhai script itself.</p>
 <p>The script text is evaluated.</p>
 <p><a href="#variables-1">Variables</a> are then selectively exposed via the <code>export</code> statement.</p>
 <p><a href="#functions-2">Functions</a> defined by the script are automatically exported, unless marked as <code>private</code>.</p>
-<p>Modules loaded within this <a href="#modules-2">module</a> at the global level become <em>sub-modules</em> and are also
+<p>Modules loaded within this <a href="#modules-3">module</a> at the global level become <em>sub-modules</em> and are also
 automatically exported.</p>
 <h2 id="export-global-constants"><a class="header" href="#export-global-constants">Export Global Constants</a></h2>
 <p>The <code>export</code> statement, which can only be at global level, exposes a selected
-<a href="#variables-1">variable</a> as member of a <a href="#modules-2">module</a>.</p>
+<a href="#variables-1">variable</a> as member of a <a href="#modules-3">module</a>.</p>
 <p><a href="#variables-1">Variables</a> not exported are <em>private</em> and hidden. They are merely used to
-initialize the <a href="#modules-2">module</a>, but cannot be accessed from outside.</p>
-<p>Everything exported from a <a href="#modules-2">module</a> is <strong><a href="#constants-1">constant</a></strong> (i.e. read-only).</p>
+initialize the <a href="#modules-3">module</a>, but cannot be accessed from outside.</p>
+<p>Everything exported from a <a href="#modules-3">module</a> is <strong><a href="#constants-1">constant</a></strong> (i.e. read-only).</p>
 <pre><code class="language-js">// This is a module script.
 
 let hidden = 123;       // variable not exported - default hidden
@@ -31419,7 +32506,7 @@ export z;
 </div>
 
 <div>
-<p><code>private</code> <a href="#functions-2">functions</a> are commonly called within the <a href="#modules-2">module</a> only.
+<p><code>private</code> <a href="#functions-2">functions</a> are commonly called within the <a href="#modules-3">module</a> only.
 They cannot be accessed otherwise.</p>
 </div>
 
@@ -31434,7 +32521,7 @@ fn inc(x) { x + 1 }     // script-defined function - default public
 
 private fn foo() {}     // private function - hidden</code></pre>
 <h2 id="sub-modules-1"><a class="header" href="#sub-modules-1">Sub-Modules</a></h2>
-<p>All loaded <a href="#modules-2">modules</a> are automatically exported as sub-modules.</p>
+<p>All loaded <a href="#modules-3">modules</a> are automatically exported as sub-modules.</p>
 <div id="admonition-tip-skip-exporting-a-module-1" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-tip-skip-exporting-a-module-title">
 <div class="admonition-title">
 <div id="admonition-tip-skip-exporting-a-module-title-1">
@@ -31445,7 +32532,7 @@ private fn foo() {}     // private function - hidden</code></pre>
 </div>
 
 <div>
-<p>To prevent a <a href="#modules-2">module</a> from being exported, load it inside a block statement
+<p>To prevent a <a href="#modules-3">module</a> from being exported, load it inside a block statement
 so that it goes away at the end of the block.</p>
 <pre><code class="language-js">// This is a module script.
 
@@ -31472,13 +32559,13 @@ import "hello" as foo;      // &lt;- exported
 </div>
 
 <div>
-<p>A <a href="#modules-2">module</a> that is only <code>import</code>-ed but not given any name is simply run.</p>
+<p>A <a href="#modules-3">module</a> that is only <code>import</code>-ed but not given any name is simply run.</p>
 <p>This is a very simple way to run another script file from within a script.</p>
 </div>
 
 </div>
 
-<p>A <a href="#modules-2">module</a> can be <em>imported</em> via the <code>import</code> statement, and be given a name.</p>
+<p>A <a href="#modules-3">module</a> can be <em>imported</em> via the <code>import</code> statement, and be given a name.</p>
 <p>Its members can be accessed via <code>::</code> similar to C++.</p>
 <pre><code class="language-js">import "crypto_banner";         // run the script file 'crypto_banner.rhai' without creating an imported module
 
@@ -31510,7 +32597,7 @@ lock::status = "off";           // &lt;- runtime error: cannot modify a constant
 </div>
 
 <div>
-<p><a href="#modules-2">Modules</a> imported via <code>import</code> statements are only accessible inside the relevant block scope.</p>
+<p><a href="#modules-3">Modules</a> imported via <code>import</code> statements are only accessible inside the relevant block scope.</p>
 <pre><code class="language-js">import "hacker" as h;           // import module - visible globally
 
 if secured {                    // &lt;- new block scope
@@ -31556,7 +32643,7 @@ for x in 0..1000 {
 usually grouped at the top (beginning) of a script for manageability and visibility.</p>
 <p>It is not advised to deviate from this common practice unless there is a <em>Very Good Reason™</em>.</p>
 <p>Especially, do not place an <code>import</code> statement within a loop; doing so will repeatedly re-load the
-same <a href="#modules-2">module</a> during every iteration of the loop!</p>
+same <a href="#modules-3">module</a> during every iteration of the loop!</p>
 </div>
 
 </div>
@@ -31571,7 +32658,7 @@ same <a href="#modules-2">module</a> during every iteration of the loop!</p>
 </div>
 
 <div>
-<p>Beware of <em>import cycles</em> – i.e. recursively loading the same <a href="#modules-2">module</a>.
+<p>Beware of <em>import cycles</em> – i.e. recursively loading the same <a href="#modules-3">module</a>.
 This is a sure-fire way to cause a stack overflow error.</p>
 <p>For instance, importing itself always causes an infinite recursion:</p>
 <pre><code class="language-js">┌────────────┐
@@ -31582,7 +32669,7 @@ import "hello" as foo;          // import itself - infinite recursion!
 
 foo::do_something();
 </code></pre>
-<p><a href="#modules-2">Modules</a> cross-referencing also cause infinite recursion:</p>
+<p><a href="#modules-3">Modules</a> cross-referencing also cause infinite recursion:</p>
 <pre><code class="language-js">┌────────────┐
 │ hello.rhai │
 └────────────┘
@@ -31757,7 +32844,7 @@ Rhai script files (recursively), building a web-based documentation site for all
 <code>rhai-doc</code> and must be placed in the source directory.</p>
 <p>A skeleton <code>rhai.toml</code> can be generated inside the source directory via the <code>new</code> command.</p>
 <p>An alternate configuration file can be specified via the <code>--config</code> option.</p>
-<h3 id="example-30"><a class="header" href="#example-30">Example</a></h3>
+<h3 id="example-31"><a class="header" href="#example-31">Example</a></h3>
 <pre><code class="language-toml">name = "My Rhai Project"                # project name
 color = [246, 119, 2]                   # theme color
 root = "/docs/"                         # root URL for generated site
@@ -31859,7 +32946,7 @@ such as <a href="https://crates.io/crates/mdbook"><code>mdbook</code></a> or <a 
 <h2 id="usage-3"><a class="header" href="#usage-3">Usage</a></h2>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dev-dependencies]
-rhai = "1.27.0"
+rhai = "1.28.0"
 rhai-autodocs = "0.4"           # use rhai-autodocs crate
 </code></pre>
 <p><code>build.rs</code>:</p>
