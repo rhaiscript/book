@@ -54,39 +54,103 @@ Supported Constructs
 | Sequence and grouping | `'open' '(' '$expr$' ')'`                       |
 | Alternative           | `('small' \| 'large')`                          |
 | Optional clause       | `('where' filter:'$expr$')?`                    |
-| Bounded repetition    | `('step'){0,2}`, `('step'){2}`                  |
+| Repetition            | `('step')*`, `('step')+`, `('step'){2,}`        |
+| Repetition (bounded)  | `('step'){0,2}`, `('step'){2}`                  |
+| Separated repetition  | `List = 'list' '[' item:'$ident$',* ']'`        |
 | Node reference        | `Query = 'find' Part` and `Part = 'step'`       |
 
 * `{n}` means exactly `n` repetitions; `{min,max}` includes both endpoints.
 
-* Bounded repetition is a generator extension to [Ungrammar].
-
-* Alternatives and bounded repetitions are compiled into a graph, rather than
-  expanded into complete variants.
+* `*` means zero or more repetitions, `+` means one or more, and `{min,}`
+  means at least `min` with no maximum.
 
 * Every named node, including a referenced node, is also validated and generated as a rule.
 
 * Each syntax path must start with a literal discriminator and cannot be empty.
 
-* Recursive references, unbounded `*`, unsupported markers, and duplicate
-  or ambiguous patterns are rejected.
+* Recursive references, unsupported markers, and duplicate or ambiguous patterns are rejected.
+
+
+Unbounded Repetitions
+---------------------
+
+### Example
+
+```ungram
+Steps = 'steps' 'step'* 'done'
+
+Orders = 'orders' ('order' key:'$ident$')+ 'done'
+
+AtLeastTwo = 'at_least_two' 'step'{2,} 'done'
+```
+
+`orders order name order age done` supplies two `key` captures.
+Repeats also report [numeric count choices](branches.md#choices).
+
+An unbounded repeat's body must consume at least one segment on every match.
+The generator checks this by walking only non-consuming graph edges from the
+body's entry to its end, including optional paths and nested repeat controls.
+If the end is reachable without consuming a segment, the grammar is rejected.
+
+For example, `('step'?)*` and `('step'*)+` are rejected because their bodies can
+match nothing. `'step'* 'step'*` is also rejected because multiple splits of the
+same input are ambiguous.
+
+```admonish danger.small "Warning: You trust the script if you don't specify a maximum"
+Omitting the maximum opts into trusting the script's repetition length.
+
+The generated parser imposes no hidden runtime count cap.
+Specify `{min,max}` when the syntax needs an explicit bound.
+```
+
+```admonish warning.small "Parsing long clauses"
+Very long, unbounded repeats can be expensive to parse.
+```
+
+### Separated Repetitions
+
+A single bare punctuation character immediately before `*` or `+` separates
+the repeated unit from the next occurrence.
+
+For example:
+
+```ungram
+List = 'list' '[' item:'$ident$',* ']'
+```
+
+matches comma-separated identifiers, including an empty list, while:
+
+```ungram
+Dotted = 'dotted' '[' item:'$ident$'.+ ']'
+```
+
+matches one or more dot-separated identifiers.
+
+The unit, separator, and repeat operator must be adjacent;
+whitespace on either side disables this extension.
+
+Longer punctuation runs are rejected because Rhai may tokenize them as one operator.
+
+Separators occur only between items, so trailing separators are not accepted.
+
+Quoted Ungrammar terminals keep their standard meaning, so `'item' ','*` is one
+`item` followed by zero or more commas.
+
 
 Generation Limits
 -----------------
 
-There is no maximum repetition count.
+Explicit bounds must fit the generator platform's `usize`.
+The following limits apply to generation:
 
-However, bounds must fit the generator platform's `usize`, and the following limits apply
-to the grammar as a whole:
-
-| Limit                      | Maximum                 |
-| -------------------------- | ----------------------- |
-| Normalized grammar         | 4 MiB (4,194,304 bytes) |
-| Bounded repetition nesting | 128 levels              |
-| Graph lowering depth       | 256 levels per rule     |
-| Graph size                 | 65,536 nodes            |
-| Lookahead states           | 16,384 total            |
-| Lookahead traversal        | 1,000,000 steps total   |
+| Limit                | Maximum                 |
+| -------------------- | ----------------------- |
+| Normalized grammar   | 4 MiB (4,194,304 bytes) |
+| Repetition nesting   | 128 levels              |
+| Graph lowering depth | 256 levels per rule     |
+| Graph size           | 65,536 nodes            |
+| Lookahead states     | 16,384 total            |
+| Lookahead traversal  | 1,000,000 steps total   |
 
 ```admonish note.small "What these limits mean"
 These are generator limits, not limits on a running Rhai script.
@@ -96,11 +160,15 @@ or give overlapping clauses more distinct literal prefixes.
 ```
 
 ```admonish tip.small "TL;DR &ndash; Grammar size considerations"
-A bounded repeat adds a copy of its unit for each possible occurrence, so
-large bounds, nested repeats, and reused rules can still produce large graphs.
+Each repeat stores one copy of its body, with per-path counters for nested repeats.
 
-The practical maximum bound depends on the repeated unit and the rest of the
-grammar. Overlapping prefixes can also increase lookahead analysis work.
+Fixed sequences have a precomputed capture layout and need no graph interpreter
+in a module containing only fixed sequences.
+
+Validation tracks bounded counters exactly and saturates unbounded counters at
+their minimum, since further occurrences have the same possible continuations.
+Large explicit bounds, nested counters, and overlapping prefixes can still
+increase the number of validation states and exhaust the analysis limits.
 ```
 
 

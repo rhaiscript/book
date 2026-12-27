@@ -9,7 +9,7 @@ The Custom Syntax Generator
 
 The experimental `rhai-syntax-gen` tool generates Rust registration code for
 [custom syntax] from a small subset of [Ungrammar] notation, extended with
-bounded repetition.
+bounded and unbounded repetition.
 
 The grammar describes the _shape_ of the syntax. Generated code registers a
 custom parser and delivers named captures and branch choices to handwritten
