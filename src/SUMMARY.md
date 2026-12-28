@@ -358,6 +358,7 @@ Appendix
   - [Online Playground](tools/playground.md)
   - [Language Server](tools/lsp.md)
   - [`rhai-doc`](tools/rhai-doc.md)
+  - [`rhai-console`](tools/rhai-console.md)
   - [Dynamic Loadable Libraries](lib/rhai-dylib.md)
   - [Generate MarkDown/MDX API Documentation](lib/rhai-autodocs.md)
 - [Keywords](appendix/keywords.md)
