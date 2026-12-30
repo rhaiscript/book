@@ -166,3 +166,26 @@ root.prop1 = prop1_value;                       // via property setter
 // The below prints 42...
 print(root.prop1.sub["hello"].list[0].value);
 ```
+
+```admonish danger.small "IMPORTANT: Script methods do not automatically write back"
+
+For _performance reasons_, calling a script-defined method on a value returned by a
+property/index getter does **NOT** write-back with the corresponding property/index setter.
+
+Changes to `this` within the script-defined method are lost.
+```
+
+~~~admonish tip.small "To persist changes by a script method"
+Assign the value back explicitly:
+
+```rust
+// This method changes 'this'
+fn change() { this.value = 42; }
+
+foo.bar.baz.change();            // <- no write-back!
+
+let baz = foo.bar.baz;
+baz.change();
+root.bar.baz = baz;              // <- explicit assignment
+```
+~~~

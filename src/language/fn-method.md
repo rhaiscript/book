@@ -31,6 +31,16 @@ x == 42;            // 'x' is changed!
 change();           // <- error: 'this' is unbound
 ```
 
+```admonish danger.small "IMPORTANT: Values returned by custom getters"
+
+Script methods do **NOT** automatically write-back changes on values returned by property/index getters
+
+For example, `foo.bar.baz.change()` does not modify `foo.bar.baz` even if `change` modifies `this` within.
+
+This restriction does not apply to native Rust methods.
+See [chaining updates]({{rootUrl}}/rust/getters-setters.md#chaining-updates).
+```
+
 
 Elvis Operator
 --------------
