@@ -88,17 +88,22 @@ A [custom type] stored as a constant cannot be modified via script, but _can_ be
 registered Rust function that takes a first `&mut` parameter &ndash; because there is no way for
 Rhai to know whether the Rust function modifies its argument!
 
-By default, native Rust functions with a first `&mut` parameter always allow constants to be passed
-to them. This is because using `&mut` can avoid unnecessary cloning of a [custom type] value, even
-though it is actually not modified &ndash; for example returning the size of a collection type.
+For backwards compatibility, methods registered with `Engine::register_fn` or `Module::set_native_fn`
+allow constants even though they are treated as non-pure for write-back. Using `&mut` can avoid
+unnecessary cloning of a [custom type] value even when it is not modified &ndash; for example when
+returning the size of a collection type.
 
-In line with intuition, Rhai is smart enough to always pass a _cloned copy_ of a constant as the
-first `&mut` argument if the function is called in normal function call style.
+Use `FuncRegistration::with_purity(false)` to reject constants, or `with_purity(true)` for a method
+that does not mutate its receiver. Rhai does not prevent a Rust function marked pure from mutating
+its receiver.
+
+For an unqualified normal function call, Rhai passes a _cloned copy_ of a constant as the
+first `&mut` argument. Namespace-qualified calls can pass the original constant instead.
 
 If it is called as a [method], however, the Rust function will be able to modify the constant's value.
 
-Also, property [setters][getters/setters] and [indexers] are always assumed to mutate the first
-`&mut` parameter and so they always raise errors when passed constants by default.
+Property and index [setters][getters/setters] registered through their dedicated APIs reject
+constants by default. Property and index getters are assumed pure.
 
 ```rust
 // For the below, assume 'increment' is a Rust function with '&mut' first parameter

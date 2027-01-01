@@ -505,6 +505,8 @@ that return information about a [custom type] and does not modify it.
 
 Pure functions _MUST NOT_ modify the `&mut` parameter.
 There is no checking.
+Calling a pure method on a value returned by a property or index getter does not write that
+value back through the setter.
 ~~~
 
 ```admonish bug.small "Error: Constants Not OK for non-pure"

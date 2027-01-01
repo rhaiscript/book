@@ -6,6 +6,15 @@ Methods
 
 Methods of [custom types] are registered via `Engine::register_fn`.
 
+These methods are treated as non-pure by default, so changes to a value obtained through a
+property or index getter are written back through its setter. For backwards compatibility, they
+can also be called on constants and can mutate them.
+
+Use `FuncRegistration::with_purity(true)` for a method that does not mutate its receiver. Pure
+methods do not trigger setter write-back; Rhai does not enforce the no-mutation promise in Rust.
+Use `with_purity(false)` to explicitly reject constant receivers. Plugin methods with a `&mut`
+receiver are non-pure by default unless marked `#[rhai_fn(pure)]`.
+
 ```rust
 use rhai::{Engine, EvalAltResult};
 
