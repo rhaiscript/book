@@ -50,10 +50,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1e661811.js";
+            window.path_to_searchindex_js = "searchindex-3f9a18d1.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-86faff8f.js"></script>
+        <script src="toc-95a33abd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -5017,6 +5017,13 @@ item in array;              // 'in' operator uses '=='</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="methods"><a class="header" href="#methods">Methods</a></h1>
 <p>Methods of <a href="/book/rust/custom-types.html">custom types</a> are registered via <code>Engine::register_fn</code>.</p>
+<p>These methods are treated as non-pure by default, so changes to a value obtained through a
+property or index getter are written back through its setter. For backwards compatibility, they
+can also be called on constants and can mutate them.</p>
+<p>Use <code>FuncRegistration::with_purity(true)</code> for a method that does not mutate its receiver. Pure
+methods do not trigger setter write-back; Rhai does not enforce the no-mutation promise in Rust.
+Use <code>with_purity(false)</code> to explicitly reject constant receivers. Plugin methods with a <code>&amp;mut</code>
+receiver are non-pure by default unless marked <code>#[rhai_fn(pure)]</code>.</p>
 <pre><code class="language-rust">use rhai::{Engine, EvalAltResult};
 
 #[derive(Debug, Clone)]
@@ -5438,6 +5445,46 @@ root.prop1 = prop1_value;                       // via property setter
 
 // The below prints 42...
 print(root.prop1.sub["hello"].list[0].value);</code></pre>
+<div id="admonition-important-script-methods-do-not-automatically-write-back" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-important-script-methods-do-not-automatically-write-back-title">
+<div class="admonition-title">
+<div id="admonition-important-script-methods-do-not-automatically-write-back-title">
+<p>IMPORTANT: Script methods do not automatically write back</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-important-script-methods-do-not-automatically-write-back"></a>
+</div>
+
+<div>
+<p>For <em>performance reasons</em>, calling a script-defined method on a value returned by a
+property/index getter does <strong>NOT</strong> write-back with the corresponding property/index setter.</p>
+<p>Changes to <code>this</code> within the script-defined method are lost.</p>
+</div>
+
+</div>
+
+<div id="admonition-to-persist-changes-by-a-script-method" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-to-persist-changes-by-a-script-method-title">
+<div class="admonition-title">
+<div id="admonition-to-persist-changes-by-a-script-method-title">
+<p>To persist changes by a script method</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-to-persist-changes-by-a-script-method"></a>
+</div>
+
+<div>
+<p>Assign the value back explicitly:</p>
+<pre><code class="language-rust">// This method changes 'this'
+fn change() { this.value = 42; }
+
+foo.bar.baz.change();            // &lt;- no write-back!
+
+let baz = foo.bar.baz;
+baz.change();
+root.bar.baz = baz;              // &lt;- explicit assignment</code></pre>
+</div>
+
+</div>
+
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="custom-type-indexers"><a class="header" href="#custom-type-indexers">Custom Type Indexers</a></h1>
 <p>A <a href="/book/rust/custom-types.html">custom type</a> can also expose an <em>indexer</em> by registering an indexer function.</p>
@@ -7408,7 +7455,9 @@ that return information about a <a href="/book/rust/custom-types.html">custom ty
 
 <div>
 <p>Pure functions <em>MUST NOT</em> modify the <code>&amp;mut</code> parameter.
-There is no checking.</p>
+There is no checking.
+Calling a pure method on a value returned by a property or index getter does not write that
+value back through the setter.</p>
 </div>
 
 </div>
@@ -13598,14 +13647,18 @@ it is assumed <em>pure</em> (i.e. will not modify its arguments) and so constant
 <p>A <a href="/book/rust/custom-types.html">custom type</a> stored as a constant cannot be modified via script, but <em>can</em> be modified via a
 registered Rust function that takes a first <code>&amp;mut</code> parameter – because there is no way for
 Rhai to know whether the Rust function modifies its argument!</p>
-<p>By default, native Rust functions with a first <code>&amp;mut</code> parameter always allow constants to be passed
-to them. This is because using <code>&amp;mut</code> can avoid unnecessary cloning of a <a href="/book/rust/custom-types.html">custom type</a> value, even
-though it is actually not modified – for example returning the size of a collection type.</p>
-<p>In line with intuition, Rhai is smart enough to always pass a <em>cloned copy</em> of a constant as the
-first <code>&amp;mut</code> argument if the function is called in normal function call style.</p>
+<p>For backwards compatibility, methods registered with <code>Engine::register_fn</code> or <code>Module::set_native_fn</code>
+allow constants even though they are treated as non-pure for write-back. Using <code>&amp;mut</code> can avoid
+unnecessary cloning of a <a href="/book/rust/custom-types.html">custom type</a> value even when it is not modified – for example when
+returning the size of a collection type.</p>
+<p>Use <code>FuncRegistration::with_purity(false)</code> to reject constants, or <code>with_purity(true)</code> for a method
+that does not mutate its receiver. Rhai does not prevent a Rust function marked pure from mutating
+its receiver.</p>
+<p>For an unqualified normal function call, Rhai passes a <em>cloned copy</em> of a constant as the
+first <code>&amp;mut</code> argument. Namespace-qualified calls can pass the original constant instead.</p>
 <p>If it is called as a <a href="/book/rust/methods.html">method</a>, however, the Rust function will be able to modify the constant’s value.</p>
-<p>Also, property <a href="/book/rust/getters-setters.html">setters</a> and <a href="/book/rust/indexers.html">indexers</a> are always assumed to mutate the first
-<code>&amp;mut</code> parameter and so they always raise errors when passed constants by default.</p>
+<p>Property and index <a href="/book/rust/getters-setters.html">setters</a> registered through their dedicated APIs reject
+constants by default. Property and index getters are assumed pure.</p>
 <pre><code class="language-rust">// For the below, assume 'increment' is a Rust function with '&amp;mut' first parameter
 
 const X = 42;       // a constant
@@ -15510,6 +15563,24 @@ x.change();         // call 'change' in method-call style, 'this' binds to 'x'
 x == 42;            // 'x' is changed!
 
 change();           // &lt;- error: 'this' is unbound</code></pre>
+<div id="admonition-important-values-returned-by-custom-getters" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-important-values-returned-by-custom-getters-title">
+<div class="admonition-title">
+<div id="admonition-important-values-returned-by-custom-getters-title">
+<p>IMPORTANT: Values returned by custom getters</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-important-values-returned-by-custom-getters"></a>
+</div>
+
+<div>
+<p>Script methods do <strong>NOT</strong> automatically write-back changes on values returned by property/index getters</p>
+<p>For example, <code>foo.bar.baz.change()</code> does not modify <code>foo.bar.baz</code> even if <code>change</code> modifies <code>this</code> within.</p>
+<p>This restriction does not apply to native Rust methods.
+See <a href="/book/rust/getters-setters.html#chaining-updates">chaining updates</a>.</p>
+</div>
+
+</div>
+
 <h2 id="elvis-operator"><a class="header" href="#elvis-operator">Elvis Operator</a></h2>
 <p>The <a href="https://en.wikipedia.org/wiki/Elvis_operator"><em>Elvis</em> operator</a> can be used to short-circuit the method call when the object itself is <a href="/book/language/values-and-types.html"><code>()</code></a>.</p>
 <blockquote>
@@ -32778,6 +32849,7 @@ can only be defined at the <em>global</em> level!</p>
 <tr><td style="text-align: center"><a href="#rhai-language-server">LSP Server</a></td><td>Rhai Language Server</td></tr>
 <tr><td style="text-align: center"><a href="#rhai-script-documentation-tool"><code>rhai-doc</code></a></td><td>generate documentation for Rhai <a href="/book/language/functions.html">functions</a></td></tr>
 <tr><td style="text-align: center"><a href="#operational-repl-and-script-runner"><code>rhai-console</code></a></td><td>operational REPL and script runner for Rust applications</td></tr>
+<tr><td style="text-align: center"><a href="#custom-syntax-for-database-interop"><code>rhai-db-interop</code></a></td><td>database CRUD DSL and adapters for Rhai scripts</td></tr>
 <tr><td style="text-align: center"><a href="/book/lib/rhai-dylib.html"><code>rhai-dylib</code></a></td><td>create dynamically loadable Rhai libraries</td></tr>
 <tr><td style="text-align: center"><a href="/book/lib/rhai-autodocs.html"><code>rhai-autodocs</code></a></td><td>generate <a href="http://en.wikipedia.org/wiki/Markdown">MarkDown</a>/<a href="https://mdxjs.com/docs/what-is-mdx/">MDX</a> API documentation from an <a href="/book/engine/hello-world.html"><code>Engine</code></a> instance</td></tr>
 </tbody>
@@ -33027,6 +33099,300 @@ print(`${p.name}: ${p.stock} in stock`);
 </div>
 <p>Logging is opt-in. The application points its logger at a <code>LogSink</code> and passes the same sink to
 <code>Console::logs</code>. See the <a href="https://github.com/rhaiscript/rhai-console#logs">README</a> for details.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="custom-syntax-for-database-interop"><a class="header" href="#custom-syntax-for-database-interop">Custom Syntax for Database Interop</a></h1>
+<p><a href="https://github.com/rhaiscript/rhai-db-interop"><code>rhai-db-interop</code></a> provides a compact database query DSL for <a href="https://rhai.rs/">Rhai</a> scripts.</p>
+<p>It registers a <a href="/book/engine/custom-syntax.html">custom syntax</a> on an <a href="/book/engine/hello-world.html"><code>Engine</code></a>, allowing a host application to expose models
+and database CRUD operations without writing raw SQL in scripts.</p>
+<p>It is designed especially for admin consoles and ad hoc operations.  Reads return <a href="/book/language/object-maps.html">object maps</a> or
+<a href="/book/language/arrays.html">arrays</a> of <a href="/book/language/object-maps.html">object maps</a>, while writes can create, update, or delete records and participate in
+transactions.</p>
+<p>Repo : <a href="https://github.com/rhaiscript/rhai-db-interop">on GitHub</a></p>
+<p>Crate : <a href="https://crates.io/crates/rhai-db-interop">on <code>crates.io</code></a></p>
+<div id="admonition-warning-experimental" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-warning-experimental-title">
+<div class="admonition-title">
+<div id="admonition-warning-experimental-title">
+<p>Warning: Experimental</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-warning-experimental"></a>
+</div>
+
+<div>
+<p><code>rhai-db-interop</code> is experimental.  Its syntax and API’s may change.</p>
+</div>
+
+</div>
+
+<h2 id="features-6"><a class="header" href="#features-6">Features</a></h2>
+<ul>
+<li>
+<p>CRUD lookups, filters, ordering, paging, counts, and existence checks.</p>
+</li>
+<li>
+<p>Parameterized queries – scripts never write raw SQL.</p>
+</li>
+<li>
+<p>Guard rails for mutation – <code>::all</code> is required for unfiltered writes, reads are capped,
+and mutations can be handled through a read-only mode or a host-provided guard.</p>
+</li>
+<li>
+<p>Transactions and sessions.</p>
+</li>
+<li>
+<p>Introspection for model and field names.</p>
+</li>
+<li>
+<p>Support for <a href="https://www.sea-ql.org/SeaORM/">SeaORM</a>, <a href="https://diesel.rs/">Diesel</a>, <a href="https://github.com/launchbadge/sqlx">SQLx</a>, or a custom implementation of the <a href="https://docs.rs/rhai-db-interop/latest/rhai_db_interop/trait.Backend.html"><code>Backend</code></a> trait.</p>
+</li>
+<li>
+<p>A ready-made console REPL.</p>
+</li>
+</ul>
+<div id="admonition-full-records-are-returned" class="admonition admonish-info small" role="note" aria-labelledby="admonition-full-records-are-returned-title">
+<div class="admonition-title">
+<div id="admonition-full-records-are-returned-title">
+<p>Full records are returned</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-full-records-are-returned"></a>
+</div>
+
+<div>
+<p>The result of a database read is <em>not</em> projected.</p>
+<p>A keyed lookup returns a whole record as an <a href="/book/language/object-maps.html">object map</a>, and a filtered read returns an <a href="/book/language/arrays.html">array</a>
+of whole records.  Select fields in Rhai after the read.</p>
+</div>
+
+</div>
+
+<h2 id="quick-start"><a class="header" href="#quick-start">Quick Start</a></h2>
+<p>For a <a href="https://www.sea-ql.org/SeaORM/">SeaORM</a> application with SQLite:</p>
+<pre><code class="language-toml">[dependencies]
+rhai-db-interop = { version = "0.3", features = ["db-sea-orm", "db-sqlite"] }
+</code></pre>
+<p>Register a database backend and one or more models:</p>
+<pre><code class="language-rust ignore">use std::sync::Arc;
+use rhai_db_interop::{self as db, sea_orm::SeaOrmBackend, rhai::Engine};
+
+let pool = sea_orm::Database::connect("sqlite::memory:").await?;
+
+// Create backend
+let mut backend = SeaOrmBackend::new(pool.clone())?;
+
+// Register models into backend
+backend.register::&lt;users::Entity&gt;("users")?;
+backend.register::&lt;accounts::Entity&gt;("accounts")?;
+backend.register::&lt;orders::Entity&gt;("orders")?;
+backend.register::&lt;products::Entity&gt;("products")?;
+
+let mut engine = Engine::new();
+
+db::register(&amp;mut engine, Arc::new(backend))?;
+
+let name = engine.eval::&lt;String&gt;("@users[42].name")?;</code></pre>
+<div id="admonition-model-names-in-scripts" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-model-names-in-scripts-title">
+<div class="admonition-title">
+<div id="admonition-model-names-in-scripts-title">
+<p>Model names in scripts</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-model-names-in-scripts"></a>
+</div>
+
+<div>
+<p>The script-facing model name is the one passed to <code>register</code>.</p>
+<p>For example, <code>"users"</code> is used in script expressions as <code>@users</code>.</p>
+</div>
+
+</div>
+
+<h2 id="syntax-8"><a class="header" href="#syntax-8">Syntax</a></h2>
+<h3 id="basic-database-reads-and-writes"><a class="header" href="#basic-database-reads-and-writes">Basic database reads and writes</a></h3>
+<pre><code class="language-js">@users[42]                                      // keyed lookup
+@users[42].email                                // property access
+
+@users::all                                     // all users, subject to the read cap
+@users where active &amp;&amp; age &gt; 30                 // filtered read
+@users where active order -age limit 10         // filter, order and limit
+@users where age &gt; 65 count                     // count
+
+@users[42] do update age += 1                   // atomic update
+@users where age &lt; 18 do delete                 // filtered delete
+@users::all do delete                           // explicitly delete all
+
+@users describe                                 // print model metadata
+</code></pre>
+<h3 id="inserts"><a class="header" href="#inserts">Inserts</a></h3>
+<p>For inserts, a draft can be prepared in Rhai and then stored:</p>
+<pre><code class="language-js">let draft = @users::new;
+draft.name = "Ann";
+draft.age = 30;
+
+let saved = @users do insert =&gt; draft;
+</code></pre>
+<p>Inline inserts and updates are also supported:</p>
+<pre><code class="language-js">@users do insert name = "Ann", age = 30
+@users[42] do update =&gt; #{ name: "Ann B" }
+</code></pre>
+<h3 id="transactions"><a class="header" href="#transactions">Transactions</a></h3>
+<p>Transactions span evaluations or wrap a block:</p>
+<pre><code class="language-js">@&gt;begin
+@accounts[1] do update balance -= 100
+@accounts[2] do update balance += 100
+@&gt;commit
+
+@&gt;transaction {
+    @accounts[1] do update balance -= 100;
+    @accounts[2] do update balance += 100;
+}
+</code></pre>
+<div id="admonition-transactions" class="admonition admonish-info small" role="note" aria-labelledby="admonition-transactions-title">
+<div class="admonition-title">
+<div id="admonition-transactions-title">
+<p>Transactions</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-transactions"></a>
+</div>
+
+<div>
+<p>Standalone statements are normally auto-committed.</p>
+<p>A console should use a backend session per console so transactions
+remain attached to the intended application state.</p>
+</div>
+
+</div>
+
+<h2 id="adapters"><a class="header" href="#adapters">Adapters</a></h2>
+<p>Enable an adapter and at least one database driver:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Feature</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code>db-sea-orm</code></td><td><a href="https://www.sea-ql.org/SeaORM/">SeaORM</a> adapter</td></tr>
+<tr><td><code>db-diesel</code></td><td><a href="https://diesel.rs/">Diesel</a> adapter</td></tr>
+<tr><td><code>db-sqlx</code></td><td><a href="https://github.com/launchbadge/sqlx">SQLx</a> adapter</td></tr>
+<tr><td><code>db-sqlite</code></td><td>SQLite driver</td></tr>
+<tr><td><code>db-postgres</code></td><td>PostgreSQL driver</td></tr>
+<tr><td><code>db-mysql</code></td><td>MySQL driver</td></tr>
+<tr><td><code>db-uuid</code></td><td>enable UUID columns (as <a href="/book/language/strings-chars.html">strings</a>)</td></tr>
+<tr><td><code>db-decimal</code></td><td>enable decimal columns (via <a href="https://crates.io/crates/rust_decimal"><code>rust_decimal</code></a>)</td></tr>
+<tr><td><code>db-big-decimal</code></td><td>enable big-decimal columns</td></tr>
+</tbody>
+</table>
+</div>
+<div id="admonition-mutually-exclusive-features" class="admonition admonish-warning small" role="note" aria-labelledby="admonition-mutually-exclusive-features-title">
+<div class="admonition-title">
+<div id="admonition-mutually-exclusive-features-title">
+<p>Mutually exclusive features</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-mutually-exclusive-features"></a>
+</div>
+
+<div>
+<p>The <code>db-decimal</code> and <code>db-big-decimal</code> features are mutually exclusive.</p>
+</div>
+
+</div>
+
+<div id="admonition-seaorm--sqlx" class="admonition admonish-info small" role="note" aria-labelledby="admonition-seaorm--sqlx-title">
+<div class="admonition-title">
+<div id="admonition-seaorm--sqlx-title">
+<p>SeaORM + SQLx</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-seaorm--sqlx"></a>
+</div>
+
+<div>
+<p>SeaORM and SQLx require <a href="/book/start/features.html"><code>sync</code></a>.</p>
+</div>
+
+</div>
+
+<div id="admonition-backend-neutral-usage" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-backend-neutral-usage-title">
+<div class="admonition-title">
+<div id="admonition-backend-neutral-usage-title">
+<p>Backend-neutral usage</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-backend-neutral-usage"></a>
+</div>
+
+<div>
+<p>The backend-neutral crate can also be used without an adapter by implementing <a href="https://docs.rs/rhai-db-interop/latest/rhai_db_interop/trait.Backend.html"><code>Backend</code></a> and
+registering model metadata and field types.</p>
+</div>
+
+</div>
+
+<h2 id="safety"><a class="header" href="#safety">Safety</a></h2>
+<p>The DSL is guarded, but it is not a database security boundary:</p>
+<ul>
+<li>
+<p>Filtered reads are capped at 100 rows by default.</p>
+</li>
+<li>
+<p>An unfiltered write requires <code>::all</code>; a literal <code>where true</code> is rejected.</p>
+</li>
+<li>
+<p><code>db::register_read_only</code> rejects mutations.</p>
+</li>
+<li>
+<p><code>db::register_with_limit</code> changes the read-row cap.</p>
+</li>
+<li>
+<p><code>db::guard_mutations</code> lets the host confirm or reject a write.</p>
+</li>
+<li>
+<p>Raw SQL, DDL, stored procedures, joins, and aggregates are not exposed.</p>
+</li>
+<li>
+<p>Database permissions remain the final security boundary.</p>
+</li>
+</ul>
+<h2 id="compatibility"><a class="header" href="#compatibility">Compatibility</a></h2>
+<div id="admonition-important-incompatible-features" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-important-incompatible-features-title">
+<div class="admonition-title">
+<div id="admonition-important-incompatible-features-title">
+<p>IMPORTANT: Incompatible features</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-important-incompatible-features"></a>
+</div>
+
+<div>
+<p>Do not enable <a href="/book/start/features.html"><code>no_index</code></a>, <a href="/book/start/features.html"><code>no_object</code></a>, or <a href="/book/start/features.html"><code>no_custom_syntax</code></a>; the crate requires those API’s.</p>
+</div>
+
+</div>
+
+<p>Unsupported field types and backend capabilities produce explicit errors.</p>
+<p>The crate also has database-specific limitations.  For example, SeaORM relations through <code>with</code>
+are only available with the SeaORM adapter, PostgreSQL array fields are not available on SQLite
+or MySQL, and MySQL does not support timezone-aware timestamps.</p>
+<h2 id="documentation"><a class="header" href="#documentation">Documentation</a></h2>
+<ul>
+<li>
+<p><a href="https://github.com/rhaiscript/rhai-db-interop/blob/main/docs/syntax-tutorial.md">Syntax tutorial</a></p>
+</li>
+<li>
+<p><a href="https://github.com/rhaiscript/rhai-db-interop/blob/main/docs/sea-orm.md">SeaORM backend guide</a></p>
+</li>
+<li>
+<p><a href="https://github.com/rhaiscript/rhai-db-interop/blob/main/docs/sqlx.md">SQLx backend guide</a></p>
+</li>
+<li>
+<p><a href="https://github.com/rhaiscript/rhai-db-interop/blob/main/docs/diesel.md">Diesel backend guide</a></p>
+</li>
+<li>
+<p><a href="https://github.com/rhaiscript/rhai-db-interop/blob/main/docs/reference.md">Reference</a></p>
+</li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="create-dynamically-loadable-rhai-libraries"><a class="header" href="#create-dynamically-loadable-rhai-libraries">Create Dynamically Loadable Rhai Libraries</a></h1>
 <div id="admonition-linux-or-windows-only-1" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-linux-or-windows-only-title">

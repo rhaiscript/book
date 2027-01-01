@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1e661811.js";
+            window.path_to_searchindex_js = "../searchindex-3f9a18d1.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-86faff8f.js"></script>
+        <script src="../toc-95a33abd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -293,14 +293,18 @@ it is assumed <em>pure</em> (i.e. will not modify its arguments) and so constant
 <p>A <a href="/book/rust/custom-types.html">custom type</a> stored as a constant cannot be modified via script, but <em>can</em> be modified via a
 registered Rust function that takes a first <code>&amp;mut</code> parameter – because there is no way for
 Rhai to know whether the Rust function modifies its argument!</p>
-<p>By default, native Rust functions with a first <code>&amp;mut</code> parameter always allow constants to be passed
-to them. This is because using <code>&amp;mut</code> can avoid unnecessary cloning of a <a href="/book/rust/custom-types.html">custom type</a> value, even
-though it is actually not modified – for example returning the size of a collection type.</p>
-<p>In line with intuition, Rhai is smart enough to always pass a <em>cloned copy</em> of a constant as the
-first <code>&amp;mut</code> argument if the function is called in normal function call style.</p>
+<p>For backwards compatibility, methods registered with <code>Engine::register_fn</code> or <code>Module::set_native_fn</code>
+allow constants even though they are treated as non-pure for write-back. Using <code>&amp;mut</code> can avoid
+unnecessary cloning of a <a href="/book/rust/custom-types.html">custom type</a> value even when it is not modified – for example when
+returning the size of a collection type.</p>
+<p>Use <code>FuncRegistration::with_purity(false)</code> to reject constants, or <code>with_purity(true)</code> for a method
+that does not mutate its receiver. Rhai does not prevent a Rust function marked pure from mutating
+its receiver.</p>
+<p>For an unqualified normal function call, Rhai passes a <em>cloned copy</em> of a constant as the
+first <code>&amp;mut</code> argument. Namespace-qualified calls can pass the original constant instead.</p>
 <p>If it is called as a <a href="/book/rust/methods.html">method</a>, however, the Rust function will be able to modify the constant’s value.</p>
-<p>Also, property <a href="/book/rust/getters-setters.html">setters</a> and <a href="/book/rust/indexers.html">indexers</a> are always assumed to mutate the first
-<code>&amp;mut</code> parameter and so they always raise errors when passed constants by default.</p>
+<p>Property and index <a href="/book/rust/getters-setters.html">setters</a> registered through their dedicated APIs reject
+constants by default. Property and index getters are assumed pure.</p>
 <pre><code class="language-rust">// For the below, assume 'increment' is a Rust function with '&amp;mut' first parameter
 
 const X = 42;       // a constant

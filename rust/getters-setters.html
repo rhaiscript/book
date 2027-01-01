@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1e661811.js";
+            window.path_to_searchindex_js = "../searchindex-3f9a18d1.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-86faff8f.js"></script>
+        <script src="../toc-95a33abd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -381,6 +381,46 @@ root.prop1 = prop1_value;                       // via property setter
 
 // The below prints 42...
 print(root.prop1.sub["hello"].list[0].value);</code></pre>
+<div id="admonition-important-script-methods-do-not-automatically-write-back" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-important-script-methods-do-not-automatically-write-back-title">
+<div class="admonition-title">
+<div id="admonition-important-script-methods-do-not-automatically-write-back-title">
+<p>IMPORTANT: Script methods do not automatically write back</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-important-script-methods-do-not-automatically-write-back"></a>
+</div>
+
+<div>
+<p>For <em>performance reasons</em>, calling a script-defined method on a value returned by a
+property/index getter does <strong>NOT</strong> write-back with the corresponding property/index setter.</p>
+<p>Changes to <code>this</code> within the script-defined method are lost.</p>
+</div>
+
+</div>
+
+<div id="admonition-to-persist-changes-by-a-script-method" class="admonition admonish-tip small" role="note" aria-labelledby="admonition-to-persist-changes-by-a-script-method-title">
+<div class="admonition-title">
+<div id="admonition-to-persist-changes-by-a-script-method-title">
+<p>To persist changes by a script method</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-to-persist-changes-by-a-script-method"></a>
+</div>
+
+<div>
+<p>Assign the value back explicitly:</p>
+<pre><code class="language-rust">// This method changes 'this'
+fn change() { this.value = 42; }
+
+foo.bar.baz.change();            // &lt;- no write-back!
+
+let baz = foo.bar.baz;
+baz.change();
+root.bar.baz = baz;              // &lt;- explicit assignment</code></pre>
+</div>
+
+</div>
+
 
                     </main>
 

@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1e661811.js";
+            window.path_to_searchindex_js = "../searchindex-3f9a18d1.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-86faff8f.js"></script>
+        <script src="../toc-95a33abd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -228,6 +228,24 @@ x.change();         // call 'change' in method-call style, 'this' binds to 'x'
 x == 42;            // 'x' is changed!
 
 change();           // &lt;- error: 'this' is unbound</code></pre>
+<div id="admonition-important-values-returned-by-custom-getters" class="admonition admonish-danger small" role="note" aria-labelledby="admonition-important-values-returned-by-custom-getters-title">
+<div class="admonition-title">
+<div id="admonition-important-values-returned-by-custom-getters-title">
+<p>IMPORTANT: Values returned by custom getters</p>
+</div>
+
+<a class="admonition-anchor-link" href="#admonition-important-values-returned-by-custom-getters"></a>
+</div>
+
+<div>
+<p>Script methods do <strong>NOT</strong> automatically write-back changes on values returned by property/index getters</p>
+<p>For example, <code>foo.bar.baz.change()</code> does not modify <code>foo.bar.baz</code> even if <code>change</code> modifies <code>this</code> within.</p>
+<p>This restriction does not apply to native Rust methods.
+See <a href="/book/rust/getters-setters.html#chaining-updates">chaining updates</a>.</p>
+</div>
+
+</div>
+
 <h2 id="elvis-operator"><a class="header" href="#elvis-operator">Elvis Operator</a></h2>
 <p>The <a href="https://en.wikipedia.org/wiki/Elvis_operator"><em>Elvis</em> operator</a> can be used to short-circuit the method call when the object itself is <a href="/book/language/values-and-types.html"><code>()</code></a>.</p>
 <blockquote>

@@ -49,10 +49,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1e661811.js";
+            window.path_to_searchindex_js = "../searchindex-3f9a18d1.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-86faff8f.js"></script>
+        <script src="../toc-95a33abd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -196,6 +196,13 @@
                     <main>
                         <h1 id="methods"><a class="header" href="#methods">Methods</a></h1>
 <p>Methods of <a href="/book/rust/custom-types.html">custom types</a> are registered via <code>Engine::register_fn</code>.</p>
+<p>These methods are treated as non-pure by default, so changes to a value obtained through a
+property or index getter are written back through its setter. For backwards compatibility, they
+can also be called on constants and can mutate them.</p>
+<p>Use <code>FuncRegistration::with_purity(true)</code> for a method that does not mutate its receiver. Pure
+methods do not trigger setter write-back; Rhai does not enforce the no-mutation promise in Rust.
+Use <code>with_purity(false)</code> to explicitly reject constant receivers. Plugin methods with a <code>&amp;mut</code>
+receiver are non-pure by default unless marked <code>#[rhai_fn(pure)]</code>.</p>
 <pre><code class="language-rust">use rhai::{Engine, EvalAltResult};
 
 #[derive(Debug, Clone)]
