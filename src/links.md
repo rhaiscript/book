@@ -224,6 +224,12 @@
 [custom operator]: {{rootUrl}}/engine/custom-op.md
 [custom operators]: {{rootUrl}}/engine/custom-op.md
 [custom syntax]: {{rootUrl}}/engine/custom-syntax.md
+[Rhai]: https://rhai.rs/
+[`rhai-db-interop`]: https://github.com/rhaiscript/rhai-db-interop
+[`Backend`]: https://docs.rs/rhai-db-interop/latest/rhai_db_interop/trait.Backend.html
+[SeaORM]: https://www.sea-ql.org/SeaORM/
+[Diesel]: https://diesel.rs/
+[SQLx]: https://github.com/launchbadge/sqlx
 
 [debugger]: {{rootUrl}}/engine/debugging/debugger.md
 [`Debugger`]: {{rootUrl}}/engine/debugging/debugger.md
